@@ -181,7 +181,11 @@
 <h2 id="prices-title">Kolik stojí <em>královský</em> vzhled.</h2>
 <p>Od rychlého střihu strojkem po kompletní péči s&nbsp;horkým ručníkem – vyber si, co tvá hlava a&nbsp;vousy potřebují.</p>
 </div>
-<div class="price-columns" data-reveal>
+<div class="price-tabs" role="tablist" aria-label="Ceník podle holiče" data-reveal>
+<button type="button" role="tab" id="tab-master" aria-controls="cenik-master" aria-selected="true"><b>Master Barber</b><span>Marcus · Elos</span></button>
+<button type="button" role="tab" id="tab-junior" aria-controls="cenik-junior" aria-selected="false" tabindex="-1"><b>Junior Barber</b><span>Michal</span></button>
+</div>
+<div class="price-columns price-panel" id="cenik-master" role="tabpanel" aria-labelledby="tab-master" data-reveal>
 <div>
 <div class="price-group ">
 <div class="price-group-title">
@@ -409,6 +413,117 @@
 </div>
 </div>
 </div>
+<div class="price-columns price-panel" id="cenik-junior" role="tabpanel" aria-labelledby="tab-junior" hidden>
+<div>
+<div class="price-group ">
+<div class="price-group-title">
+<h3>Vlasy</h3>
+<span lang="en">Hair</span>
+</div>
+<ul>
+<li class="price-item" data-booking data-barber="Michal" data-price="520" data-tab="Junior ceník" role="button" tabindex="0" aria-label="Rezervovat k Michalovi: Klasický střih, 520 Kč">
+<div class="price-description">
+<span>Klasický střih</span>
+<small lang="en">Classic cut</small>
+</div>
+<span class="price-leader" aria-hidden="true">
+</span>
+<span class="price">520<small>&nbsp;Kč</small>
+</span>
+</li>
+<li class="price-item" data-booking data-barber="Michal" data-price="430" data-tab="Junior ceník" role="button" tabindex="0" aria-label="Rezervovat k Michalovi: Střih strojkem, 430 Kč">
+<div class="price-description">
+<span>Střih strojkem</span>
+<small lang="en">Only electric razor cut</small>
+</div>
+<span class="price-leader" aria-hidden="true">
+</span>
+<span class="price">430<small>&nbsp;Kč</small>
+</span>
+</li>
+</ul>
+</div>
+<div class="price-group ">
+<div class="price-group-title">
+<h3>Vousy</h3>
+<span lang="en">Beard</span>
+</div>
+<ul>
+<li class="price-item" data-booking data-barber="Michal" data-price="420" data-tab="Junior ceník" role="button" tabindex="0" aria-label="Rezervovat k Michalovi: Úprava vousů HOT TOWEL, 420 Kč">
+<div class="price-description">
+<span>Úprava vousů HOT TOWEL</span>
+<small lang="en">Beard styling &amp; contouring HOT TOWEL</small>
+</div>
+<span class="price-leader" aria-hidden="true">
+</span>
+<span class="price">420<small>&nbsp;Kč</small>
+</span>
+</li>
+<li class="price-item" data-booking data-barber="Michal" data-price="350" data-tab="Junior ceník" role="button" tabindex="0" aria-label="Rezervovat k Michalovi: Úprava vousů strojkem, 350 Kč">
+<div class="price-description">
+<span>Úprava vousů strojkem</span>
+<small lang="en">Only electric razor beard styling &amp; contouring</small>
+</div>
+<span class="price-leader" aria-hidden="true">
+</span>
+<span class="price">350<small>&nbsp;Kč</small>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div>
+<div class="price-group ">
+<div class="price-group-title">
+<h3>Full service</h3>
+<span lang="en">Full service</span>
+</div>
+<ul>
+<li class="price-item" data-booking data-barber="Michal" data-price="890" data-tab="Junior ceník" role="button" tabindex="0" aria-label="Rezervovat k Michalovi: Klasický střih a úprava vousů HOT TOWEL, 890 Kč">
+<div class="price-description">
+<span>Klasický střih a úprava vousů HOT TOWEL</span>
+<small lang="en">Classic cut &amp; beard styling HOT TOWEL</small>
+</div>
+<span class="price-leader" aria-hidden="true">
+</span>
+<span class="price">890<small>&nbsp;Kč</small>
+</span>
+</li>
+<li class="price-item" data-booking data-barber="Michal" data-price="820" data-tab="Junior ceník" role="button" tabindex="0" aria-label="Rezervovat k Michalovi: Klasický střih a úprava vousů strojkem, 820 Kč">
+<div class="price-description">
+<span>Klasický střih a úprava vousů strojkem</span>
+<small lang="en">Classic cut &amp; electric razor beard</small>
+</div>
+<span class="price-leader" aria-hidden="true">
+</span>
+<span class="price">820<small>&nbsp;Kč</small>
+</span>
+</li>
+<li class="price-item" data-booking data-barber="Michal" data-price="800" data-tab="Junior ceník" role="button" tabindex="0" aria-label="Rezervovat k Michalovi: Střih strojkem a úprava vousů HOT TOWEL, 800 Kč">
+<div class="price-description">
+<span>Střih strojkem a úprava vousů HOT TOWEL</span>
+<small lang="en">Electric razor cut &amp; beard styling HOT TOWEL</small>
+</div>
+<span class="price-leader" aria-hidden="true">
+</span>
+<span class="price">800<small>&nbsp;Kč</small>
+</span>
+</li>
+<li class="price-item" data-booking data-barber="Michal" data-price="750" data-tab="Junior ceník" role="button" tabindex="0" aria-label="Rezervovat k Michalovi: Střih strojkem a úprava vousů strojkem, 750 Kč">
+<div class="price-description">
+<span>Střih strojkem a úprava vousů strojkem</span>
+<small lang="en">Electric razor cut &amp; electric razor beard</small>
+</div>
+<span class="price-leader" aria-hidden="true">
+</span>
+<span class="price">750<small>&nbsp;Kč</small>
+</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+
 <p class="price-note">Ceny jsou v&nbsp;Kč, termín si rezervuješ online v&nbsp;systému Termino.</p>
 </div>
 </section>

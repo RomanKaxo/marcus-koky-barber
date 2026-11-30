@@ -472,3 +472,16 @@ address { font-style: normal; }
   .barber:nth-child(even) .plate-initial { padding-left: 0; }
 }
 @media (max-width: 759px) { #holici .barber:nth-child(even) .plate-quote { padding-top: 76px; } }
+/* Ceník: přepínač Master / Junior Barber (Marcus 30. 11.) */
+.price-tabs { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0 0 40px; border: 1px solid var(--line); border-radius: 3px; }
+.price-tabs button { display: grid; gap: 4px; padding: 14px 26px; border: 0; background: transparent; color: var(--muted); font: inherit; text-align: left; cursor: pointer; transition: background .2s, color .2s; }
+.price-tabs button + button { border-left: 1px solid var(--line); }
+.price-tabs button b { font-family: var(--display); font-size: 20px; font-weight: 600; color: var(--text); }
+.price-tabs button span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.price-tabs button[aria-selected="true"] { background: var(--gold); color: #0a0a0a; }
+.price-tabs button[aria-selected="true"] b { color: #0a0a0a; }
+.price-tabs button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.price-panel[hidden] { display: none; }
+@media (max-width: 759px) { .price-tabs { display: grid; width: 100%; margin-bottom: 28px; } .price-tabs button { padding: 12px 14px; } .price-tabs button b { font-size: 17px; } .price-tabs button span { font-size: 10px; } }
+@media (max-width: 759px) { #cenik-junior > div:first-child { order: 0; } }
+#cenik-junior .price-group + .price-group { margin-top: 56px; }

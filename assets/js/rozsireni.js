@@ -18,6 +18,7 @@
     { tab: 'Vousy', items: [['Úprava vousů HOT TOWEL', 560], ['Úprava vousů strojkem', 430], ['Holení celé tváře HOT TOWEL', 590], ['Barvení vousů', 220]] },
     { tab: 'Kombinace', items: [['Klasický střih + vousy HOT TOWEL', 1120], ['Klasický střih + vousy strojkem', 1050], ['Střih strojkem + vousy HOT TOWEL', 1020], ['Střih strojkem + vousy strojkem', 950], ['Klasický střih + holení tváře', 1090], ['Střih strojkem + holení tváře', 990]] },
     { tab: '14denní restart', items: [['Klasický střih', 499, 'návrat do 14 dnů'], ['Střih + vousy HOT TOWEL', 849, 'návrat do 14 dnů']] },
+    { tab: 'Junior ceník', items: [['Klasický střih', 520, 'Junior Barber'], ['Střih strojkem', 430, 'Junior Barber'], ['Úprava vousů HOT TOWEL', 420, 'Junior Barber'], ['Úprava vousů strojkem', 350, 'Junior Barber'], ['Klasický střih + vousy HOT TOWEL', 890, 'Junior Barber'], ['Klasický střih + vousy strojkem', 820, 'Junior Barber'], ['Střih strojkem + vousy HOT TOWEL', 800, 'Junior Barber'], ['Střih strojkem + vousy strojkem', 750, 'Junior Barber']] },
   ];
   // otevírací doba: Po 14–20, Út–Pá 9–20, víkend dle domluvy
   const OPEN = { 1: [14, 20], 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20] };
@@ -146,8 +147,9 @@
         const tab = trigger.dataset.tab;
         const group = (o) => o.parentElement?.label || '';
         const opts = [...serviceSelect.options].filter((x) => x.dataset.price === price);
-        const special = ['První návštěva', '14denní restart'].includes(tab);
-        const o = opts.find((x) => special ? group(x) === tab : !['První návštěva', '14denní restart'].includes(group(x))) || opts[0];
+        const SPECIAL = ['První návštěva', '14denní restart', 'Junior ceník'];
+        const special = SPECIAL.includes(tab);
+        const o = opts.find((x) => special ? group(x) === tab : !SPECIAL.includes(group(x))) || opts[0];
         if (o) serviceSelect.value = o.value;
       } else if (service) {
         const o = [...serviceSelect.options].find((x) => x.value.startsWith('První návštěva: Klasický střih'));
@@ -471,4 +473,26 @@
     if (show()) removeEventListener('scroll', onScroll);
   };
   addEventListener('scroll', onScroll, { passive: true });
+})();
+
+// Ceník: přepínač Master / Junior Barber
+(() => {
+  const tabs = [...document.querySelectorAll('.price-tabs [role="tab"]')];
+  if (!tabs.length) return;
+  const select = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) { panel.hidden = !on; if (on) panel.classList.add('is-visible'); }
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault(); select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+    });
+  });
 })();
