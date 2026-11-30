@@ -453,11 +453,13 @@ address { font-style: normal; }
 @media (max-width: 759px) { .hero-media--strojek .hero-poster { object-position: 30% 45%; } }
 /* Odznak úrovně holiče (Marcus 30. 11.): kulatý odznak, Master zlatý, Junior černý se zlatým okrajem */
 .barber-photo { position: relative; }
-.barber-badge { position: relative; display: grid; margin-bottom: 18px; place-content: center; justify-items: center; gap: 1px; width: 92px; height: 92px; border-radius: 50%; text-align: center; line-height: 1; box-shadow: 0 10px 24px rgba(0,0,0,.55); }
+.barber-badge { position: absolute; z-index: 2; left: var(--pad, 32px); bottom: 92px; display: grid; place-content: center; justify-items: center; gap: 1px; width: 92px; height: 92px; border-radius: 50%; text-align: center; line-height: 1; box-shadow: 0 10px 24px rgba(0,0,0,.55); }
 .barber-badge::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; border: 1px dashed currentColor; opacity: .55; }
 .barber-badge__crown { width: 20px; height: 20px; margin-bottom: 4px; background: currentColor; -webkit-mask: url('../icons/koruna.svg') center / contain no-repeat; mask: url('../icons/koruna.svg') center / contain no-repeat; }
 .barber-badge b { font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: .02em; }
 .barber-badge small { margin-top: 3px; font-size: 8.5px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; padding-left: .28em; }
 .barber-badge--master { background: radial-gradient(circle at 30% 25%, #fbe39a, #e8c466 45%, #b98f35); color: #0a0a0a; border: 2px solid #f3d37a; }
 .barber-badge--junior { background: radial-gradient(circle at 30% 25%, #222018, #0b0b0a 70%); color: var(--gold); border: 2px solid var(--gold); }
-@media (max-width: 759px) { .barber-badge { width: 74px; height: 74px; margin-bottom: 14px; } .barber-badge b { font-size: 13px; } .barber-badge small { font-size: 7px; } .barber-badge__crown { width: 15px; height: 15px; margin-bottom: 2px; } }
+@media (max-width: 759px) { .barber-badge { width: 66px; height: 66px; bottom: 80px; } .barber-badge b { font-size: 13px; } .barber-badge small { font-size: 7px; } .barber-badge__crown { width: 15px; height: 15px; margin-bottom: 2px; } }
+.barber:nth-child(even) .barber-badge { left: auto; right: var(--pad, 32px); }
+@media (max-width: 759px) { .barber-badge, .barber:nth-child(even) .barber-badge { left: auto; right: 14px; bottom: 16px; } }
