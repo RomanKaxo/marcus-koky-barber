@@ -451,10 +451,13 @@ address { font-style: normal; }
 /* Úvod: strojek (na šířku 3:2) – výřez drží strojek, na mobilu širší pás */
 .hero-media--strojek .hero-poster { object-position: 16% center; }
 @media (max-width: 759px) { .hero-media--strojek .hero-poster { object-position: 30% 45%; } }
-/* Nálepka úrovně holiče (Marcus 30. 11.): Master zlatě, Junior obrysem */
+/* Odznak úrovně holiče (Marcus 30. 11.): kulatý odznak, Master zlatý, Junior černý se zlatým okrajem */
 .barber-photo { position: relative; }
-.barber-sticker { position: absolute; z-index: 2; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 6px; border-radius: 2px; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; line-height: 1; box-shadow: 0 6px 16px rgba(0,0,0,.45); transform: rotate(-3deg); }
-.barber-sticker::before { content: ''; width: 12px; height: 12px; background: currentColor; -webkit-mask: url('../icons/koruna.svg') center / contain no-repeat; mask: url('../icons/koruna.svg') center / contain no-repeat; }
-.barber-sticker--master { background: linear-gradient(135deg, #f3d37a, #c9a24a); color: #0a0a0a; }
-.barber-sticker--junior { background: #0b0b0a; color: var(--gold); border: 1px solid var(--gold); }
-@media (max-width: 759px) { .barber-sticker { top: 8px; left: 8px; padding: 6px 9px 5px; font-size: 9.5px; letter-spacing: .12em; } }
+.barber-badge { position: relative; display: grid; margin-bottom: 18px; place-content: center; justify-items: center; gap: 1px; width: 92px; height: 92px; border-radius: 50%; text-align: center; line-height: 1; box-shadow: 0 10px 24px rgba(0,0,0,.55); }
+.barber-badge::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; border: 1px dashed currentColor; opacity: .55; }
+.barber-badge__crown { width: 20px; height: 20px; margin-bottom: 4px; background: currentColor; -webkit-mask: url('../icons/koruna.svg') center / contain no-repeat; mask: url('../icons/koruna.svg') center / contain no-repeat; }
+.barber-badge b { font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: .02em; }
+.barber-badge small { margin-top: 3px; font-size: 8.5px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; padding-left: .28em; }
+.barber-badge--master { background: radial-gradient(circle at 30% 25%, #fbe39a, #e8c466 45%, #b98f35); color: #0a0a0a; border: 2px solid #f3d37a; }
+.barber-badge--junior { background: radial-gradient(circle at 30% 25%, #222018, #0b0b0a 70%); color: var(--gold); border: 2px solid var(--gold); }
+@media (max-width: 759px) { .barber-badge { width: 74px; height: 74px; margin-bottom: 14px; } .barber-badge b { font-size: 13px; } .barber-badge small { font-size: 7px; } .barber-badge__crown { width: 15px; height: 15px; margin-bottom: 2px; } }
