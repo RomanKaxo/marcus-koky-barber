@@ -365,9 +365,10 @@ address { font-style: normal; }
 .hero-media--photo { aspect-ratio: 3 / 4; width: clamp(340px, 34vw, 520px); }
 .hero-media--photo .hero-poster { object-position: center; }
 @media (max-width: 1099px) { .hero-media--photo { width: clamp(280px, 36vw, 400px); } }
+/* Mobil: Marcusův výřez (30. 11.) od lahví nad hlavou po spodní hranu cedule, pod pevnou hlavičkou */
 @media (max-width: 759px) {
-  .hero-media--photo { width: 100%; height: auto; aspect-ratio: 3 / 4; max-height: none; }
-  .hero-media--photo .hero-poster { object-position: center; }
+  .hero-media--photo { width: 100%; height: auto; aspect-ratio: 924 / 665; max-height: none; margin-top: 72px; }
+  .hero-media--photo .hero-poster { object-position: center 36%; }
 }
 .reviews-more { margin-top: 36px; display: flex; justify-content: center; }
 
