@@ -27,7 +27,7 @@
 <script src="assets/js/main.js" defer>
 </script>
 <script src="assets/js/rozsireni.js" defer></script>
-<link rel="preload" as="image" href="assets/video/hero-poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-junior.webp" type="image/webp" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BarberShop", "name": "Marcus Koky Barber", "description": "Pánský barbershop v Brně v Ponávka Tower. Pánské střihy nůžkami i strojkem, fade, úprava vousů a holení s horkým ručníkem.", "image": "https://romankaxo.github.io/marcus-koky-barber/assets/img/og.jpg", "url": "https://romankaxo.github.io/marcus-koky-barber/", "telephone": "+420732165547", "email": "info@marcuskoky.cz", "address": {"@type": "PostalAddress", "streetAddress": "Bratislavská 201/14", "addressLocality": "Brno-střed-Zábrdovice", "postalCode": "602 00", "addressCountry": "CZ"}, "priceRange": "390–1120 Kč", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday"], "opens": "14:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "20:00"}], "sameAs": ["https://www.instagram.com/marcus_koky_barber/", "https://www.facebook.com/profile.php?id=61557123255250"], "@id": "https://romankaxo.github.io/marcus-koky-barber/#barbershop", "areaServed": {"@type": "City", "name": "Brno"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Ceník", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Klasický střih (služba od 12 let)"}, "price": "640", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Střih strojkem"}, "price": "540", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Střih dlouhých vlasů"}, "price": "860", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Úprava vousů HOT TOWEL"}, "price": "560", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Úprava vousů strojkem"}, "price": "430", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Holení celé tváře HOT TOWEL"}, "price": "590", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Klasický střih a úprava vousů HOT TOWEL"}, "price": "1120", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Klasický střih a úprava vousů strojkem"}, "price": "1050", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Střih strojkem a úprava vousů HOT TOWEL"}, "price": "1020", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Střih strojkem a úprava vousů strojkem"}, "price": "950", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Klasický střih a holení celé tváře"}, "price": "1090", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Střih strojkem a holení celé tváře"}, "price": "990", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Barvení vousů"}, "price": "220", "priceCurrency": "CZK"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dětský střih"}, "price": "390", "priceCurrency": "CZK"}]}, "potentialAction": {"@type": "ReserveAction", "target": "https://local.termino.eu/embed/marcus-koky-barber", "name": "Rezervovat termín online"}}</script>
 </head>
 <body>
@@ -92,15 +92,12 @@
 <span>Po 14:00–20:00 · Út–Pá 9:00–20:00 · So–Ne dle domluvy</span>
 </p>
 </div>
-<!-- Video v úvodu: soubory assets/video/hero.webm + hero.mp4 + hero-poster.jpg (formát viz README).
-     Spouští ho assets/js/rozsireni.js, až je vidět. Bez videa, bez JS a při omezení pohybu zůstane jen poster. -->
-<figure class="hero-media" data-video>
-<img class="hero-poster" src="assets/video/hero-poster.jpg" width="360" height="640" alt="Interiér barbershopu: dvě černo-zlatá křesla před zrcadly" fetchpriority="high">
-<video class="hero-video" muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg" width="360" height="640" aria-label="Video z interiéru barbershopu" tabindex="-1">
-<source data-src="assets/video/hero.webm" type="video/webm">
-<source data-src="assets/video/hero.mp4" type="video/mp4">
-</video>
-<button type="button" class="hero-video-toggle" aria-label="Pozastavit video" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+<!-- Úvodní fotka (Marcus, 29. 11. 2026): Marcusův syn s cedulí „Tvůj střih. Tvůj styl.“, nahradila video. -->
+<figure class="hero-media hero-media--photo">
+<picture>
+<source srcset="assets/img/hero-junior.webp" type="image/webp">
+<img class="hero-poster" src="assets/img/hero-junior.jpg" width="900" height="1200" alt="Malý gentleman v křesle Marcus Koky Barber ukazuje na tebe, v ruce cedule: Tvůj střih. Tvůj styl. Přijď zažít VIP servis, jak pro frajery, tak pro malé gentlmany." fetchpriority="high">
+</picture>
 </figure>
 </div>
 <div class="hero-foot container">
@@ -493,32 +490,50 @@
 <div class="work-grid" tabindex="0" role="region" aria-label="Galerie střihů" data-reveal>
 <figure class="work-photo">
 <picture>
-<source srcset="assets/img/strih-pompadour-vousy.webp" type="image/webp">
-<img src="assets/img/strih-pompadour-vousy.jpg" alt="Pompadour s&nbsp;upravenými vousy: muž s&nbsp;tmavými vlasy uhlazenými dozadu a&nbsp;upravenými vousy na světlém pozadí" width="1080" height="1203" loading="lazy">
+<source srcset="assets/img/klient-01.webp" type="image/webp">
+<img src="assets/img/klient-01.jpg" alt="Klient s tmavými vlasy sčesanými dozadu a nízkým přechodem, v bílé košili v salonu" width="750" height="1000" loading="lazy">
 </picture>
 </figure>
 <figure class="work-photo">
 <picture>
-<source srcset="assets/img/strih-crop-fade.webp" type="image/webp">
-<img src="assets/img/strih-crop-fade.jpg" alt="Crop fade: muž s&nbsp;krátkým texturovaným střihem s&nbsp;ofinou a&nbsp;vyholenou linkou na žlutém pozadí" width="1080" height="1105" loading="lazy">
+<source srcset="assets/img/klient-02.webp" type="image/webp">
+<img src="assets/img/klient-02.jpg" alt="Klient s krátkým přechodem a upraveným plnovousem, z profilu" width="750" height="1000" loading="lazy">
 </picture>
 </figure>
 <figure class="work-photo">
 <picture>
-<source srcset="assets/img/strih-side-part-fade.webp" type="image/webp">
-<img src="assets/img/strih-side-part-fade.jpg" alt="Side part fade: muž s&nbsp;objemným účesem s&nbsp;pěšinkou a&nbsp;přechodem na žlutém pozadí" width="1080" height="1350" loading="lazy">
+<source srcset="assets/img/klient-03.webp" type="image/webp">
+<img src="assets/img/klient-03.jpg" alt="Krátký texturovaný střih s přechodem, pohled zezadu na pozadí s logem Marcus Koky Barber" width="750" height="1000" loading="lazy">
 </picture>
 </figure>
 <figure class="work-photo">
 <picture>
-<source srcset="assets/img/strih-skin-fade.webp" type="image/webp">
-<img src="assets/img/strih-skin-fade.jpg" alt="Skin fade: muž s&nbsp;velmi krátkým střihem s&nbsp;přechodem a&nbsp;strništěm na žlutém pozadí" width="1080" height="1440" loading="lazy">
+<source srcset="assets/img/klient-04.webp" type="image/webp">
+<img src="assets/img/klient-04.jpg" alt="Klient s výrazným přechodem a upravenými vousy v salonu" width="750" height="1000" loading="lazy">
 </picture>
 </figure>
 <figure class="work-photo">
 <picture>
-<source srcset="assets/img/strih-slick-back.webp" type="image/webp">
-<img src="assets/img/strih-slick-back.jpg" alt="Slick back: muž s&nbsp;blond vlasy sčesanými dozadu s&nbsp;přechodem a&nbsp;tetováním na krku" width="1080" height="1440" loading="lazy">
+<source srcset="assets/img/klient-05.webp" type="image/webp">
+<img src="assets/img/klient-05.jpg" alt="Malý klient s texturovaným střihem a vyholeným přechodem na stranách" width="750" height="1000" loading="lazy">
+</picture>
+</figure>
+<figure class="work-photo">
+<picture>
+<source srcset="assets/img/klient-06.webp" type="image/webp">
+<img src="assets/img/klient-06.jpg" alt="Klient s objemným texturovaným střihem a přechodem, z profilu" width="750" height="1000" loading="lazy">
+</picture>
+</figure>
+<figure class="work-photo">
+<picture>
+<source srcset="assets/img/klient-07.webp" type="image/webp">
+<img src="assets/img/klient-07.jpg" alt="Texturovaný střih s nízkým přechodem, pohled zezadu" width="750" height="1000" loading="lazy">
+</picture>
+</figure>
+<figure class="work-photo">
+<picture>
+<source srcset="assets/img/klient-08.webp" type="image/webp">
+<img src="assets/img/klient-08.jpg" alt="Klient s krátkým přechodem a strništěm venku po střihu" width="750" height="1000" loading="lazy">
 </picture>
 </figure>
 </div>
@@ -542,6 +557,34 @@
 <h2 id="reviews-title">Slovo mají <em>králové</em>.</h2>
 </div>
 <div class="reviews-grid" tabindex="0" role="region" aria-label="Reference klientů" data-reveal>
+<figure class="review">
+<span class="quote-mark" aria-hidden="true">“</span>
+<blockquote>
+<p>Marcus je přátelský, rád doporučí nový střih, který fakt sedne, dá si na práci záležet a&nbsp;má otevřeno i&nbsp;o&nbsp;víkendu, nemůžu si stěžovat. Určitě se budu vracet.</p>
+</blockquote>
+<figcaption>Ondřej K.</figcaption>
+</figure>
+<figure class="review">
+<span class="quote-mark" aria-hidden="true">“</span>
+<blockquote>
+<p>Při první návštěvě jsem byl mile překvapen příjemným a&nbsp;čistým prostředím, pohodovým přístupem a&nbsp;profesionálními službami. Marcus mi navrhnul střih vlasů i&nbsp;vousů, moje případné připomínky zohlednil a&nbsp;s&nbsp;výsledkem jsem byl opravdu spokojen. Po celou dobu jsme si spolu povídali, Marcus má smysl pro humor a&nbsp;konverzace působila zcela přirozeně. Určitě to nebyla moje poslední návštěva, předpokládám, že tyto služby budu využívat opakovaně. :o)</p>
+</blockquote>
+<figcaption>Václav D.</figcaption>
+</figure>
+<figure class="review">
+<span class="quote-mark" aria-hidden="true">“</span>
+<blockquote>
+<p>Přátelský přístup, pohodová atmosféra a&nbsp;skvěle odvedená práce. Účes i&nbsp;vousy jsou perfektní. Rád se sem budu vracet.</p>
+</blockquote>
+<figcaption>Šimon S.</figcaption>
+</figure>
+<figure class="review">
+<span class="quote-mark" aria-hidden="true">“</span>
+<blockquote>
+<p>Skvělý barber, ke kterému se člověk rád vrací. Precizní práce, cit pro detail a&nbsp;vždy profesionální přístup. Střih i&nbsp;úprava vousů přesně podle domluvy, žádné uspěchané „odbývání“. Oceňuji čisté prostředí, příjemnou atmosféru a&nbsp;hlavně konzistentní kvalitu – pokaždé odcházím spokojený. Pokud hledáte barbera, který si zakládá na kvalitě a&nbsp;poctivém řemesle, určitě doporučuji.</p>
+</blockquote>
+<figcaption>Lukáš N.</figcaption>
+</figure>
 <figure class="review">
 <span class="quote-mark" aria-hidden="true">“</span>
 <blockquote>
@@ -585,6 +628,7 @@
 <figcaption>Ondřej P.</figcaption>
 </figure>
 </div>
+<p class="reviews-more" data-reveal><a class="button button--outline" href="https://www.google.com/maps/search/?api=1&amp;query=Marcus%20Koky%20Barber%20Brno" target="_blank" rel="noopener">Přečíst všechny recenze na Google<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 </div>
 </section>
 <section class="cta-band" aria-labelledby="cta-band-title">

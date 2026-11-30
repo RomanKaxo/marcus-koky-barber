@@ -360,3 +360,19 @@ address { font-style: normal; }
   .js .reveal-ready { opacity: 1; transform: none; }
   .service-card:hover, .button:hover, .work-photo:hover img, .text-link:hover svg:last-child { transform: none; }
 }
+
+/* Úvodní fotka místo videa (3:4, cedule vpravo nesmí být oříznutá) */
+.hero-media--photo { aspect-ratio: 3 / 4; width: clamp(340px, 34vw, 520px); }
+.hero-media--photo .hero-poster { object-position: center; }
+@media (max-width: 1099px) { .hero-media--photo { width: clamp(280px, 36vw, 400px); } }
+@media (max-width: 759px) {
+  .hero-media--photo { width: 100%; height: auto; aspect-ratio: 3 / 4; max-height: none; }
+  .hero-media--photo .hero-poster { object-position: center; }
+}
+.reviews-more { margin-top: 36px; display: flex; justify-content: center; }
+
+/* Galerie Práce: skutečné fotky klientů (Marcus, 29. 11. 2026), 8 stejných dlaždic 3:4 */
+.work-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; }
+.work-photo, .work-photo:first-child { grid-row: auto; aspect-ratio: 3 / 4; }
+.work-photo img, .work-photo:first-child img { object-position: center 30%; }
+@media (max-width: 759px) { .work-photo, .work-photo:first-child { flex: 0 0 78%; height: auto; } }
