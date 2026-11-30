@@ -486,3 +486,6 @@ address { font-style: normal; }
 @media (max-width: 759px) { #cenik-junior > div:first-child { order: 0; } }
 #cenik-junior .price-group + .price-group { margin-top: 56px; }
 #holici .barber-plate .plate-img { object-position: center 18%; }
+/* Elos: čtvercová fotka se stříháním, výřez drží hlavu i ruce */
+#holici .barber-plate[data-photo*="holic-elos"] .plate-img { object-position: center 50%; }
+.bd-barber-pic[data-photo*="holic-elos"] .plate-img { object-position: 55% 35%; }
