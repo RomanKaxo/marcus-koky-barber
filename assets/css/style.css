@@ -448,3 +448,6 @@ address { font-style: normal; }
 /* Newsletter na konci stránky nad patičkou */
 .nl-band { padding-top: clamp(24px, 4vw, 56px); }
 .nl-band .nl-form .nl-consent { margin-top: 14px; }
+/* Úvod: strojek (na šířku 3:2) – výřez drží strojek, na mobilu širší pás */
+.hero-media--strojek .hero-poster { object-position: 16% center; }
+@media (max-width: 759px) { .hero-media--strojek .hero-poster { object-position: 30% 45%; } }
