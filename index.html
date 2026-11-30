@@ -724,6 +724,7 @@
 <p class="booking-note">Rezervace se otevře v&nbsp;systému Termino v&nbsp;novém okně.</p>
 </div>
 </div>
+<div class="map-row">
 <figure class="map" data-reveal>
 <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bratislavsk%C3%A1%20201%2F14%2C%20602%2000%20Brno" target="_blank" rel="noopener" aria-label="Navigovat do salonu Marcus Koky Barber, Bratislavská 201/14, v Google Mapách">
 <img class="map-img" src="assets/img/mapa.svg" width="1600" height="900" alt="Mapa okolí: salon Marcus Koky Barber v Ponávka Tower na Bratislavské 201/14 v Brně, kousek od ulic Cejl a Koliště" loading="lazy" decoding="async">
@@ -732,6 +733,24 @@
 <span class="map-go">Navigovat<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span>
 </a>
 </figure>
+<aside class="nl-panel" aria-labelledby="nl2-title" data-reveal>
+<span class="nl-crown" aria-hidden="true"></span>
+<p class="eyebrow">Novinky ze salonu <span class="nl-demo" hidden>Návrh</span></p>
+<h3 id="nl2-title">Volný trůn <em>dřív</em> než ostatní.</h3>
+<p>Uvolněné termíny, akce a&nbsp;novinky ze salonu. Pár e-mailů za měsíc, žádný spam.</p>
+<p class="nl-perk"><strong>5&nbsp;%</strong><span>Odběratelé mají <b>5&nbsp;% slevu</b> na rezervaci přes odkaz z&nbsp;newsletteru. <a href="podminky.html#sleva-newsletter">Podmínky</a></span></p>
+<form class="nl-form" action="api/newsletter.php" method="post" novalidate>
+<input type="hidden" name="a" value="prihlasit">
+<div class="nl-row">
+<label class="nl-field"><span class="sr-only">E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="tvuj@email.cz" required aria-describedby="nl2-msg"></label>
+<button type="submit" class="button button--yellow nl-submit">Odebírat<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+<label class="bd-hp" aria-hidden="true">Nevyplňuj<input name="web" tabindex="-1" autocomplete="off"></label>
+<label class="nl-consent"><input type="checkbox" name="souhlas" value="1" required><span>Souhlasím se zasíláním novinek e-mailem a&nbsp;se <a href="gdpr.html" target="_blank" rel="noopener">zpracováním e-mailu</a> pro tento účel. Souhlas můžu kdykoli odvolat.</span></label>
+<p class="nl-msg" id="nl2-msg" role="status" aria-live="polite"></p>
+</form>
+</aside>
+</div>
 </section>
 
 </main>

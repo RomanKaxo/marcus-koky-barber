@@ -289,12 +289,12 @@
     const json = await res.json().catch(() => ({}));
     if (!res.ok || !json.ok) throw new Error(json.error || 'Přihlášení se nepovedlo.');
   }
-  const nlForm = document.getElementById('nl-form');
-  if (nlForm) {
+  // stejné chování pro okno #novinky i panel vedle mapy v kontaktu
+  document.querySelectorAll('.nl-form').forEach((nlForm) => {
     const msg = nlForm.querySelector('.nl-msg');
     const btn = nlForm.querySelector('.nl-submit');
     const email = nlForm.elements.email;
-    if (DEMO) nlForm.closest('.newsletter').querySelector('.nl-demo').hidden = false;
+    if (DEMO) { const demo = nlForm.closest('.nl-dialog, .nl-panel')?.querySelector('.nl-demo'); if (demo) demo.hidden = false; }
     const say = (text, ok) => { msg.textContent = text; msg.className = `nl-msg ${ok ? 'is-ok' : 'is-err'}`; };
     email.addEventListener('input', () => email.removeAttribute('aria-invalid'));
     nlForm.addEventListener('submit', async (e) => {
@@ -317,7 +317,7 @@
         btn.disabled = false; btn.classList.remove('is-loading');
       }
     });
-  }
+  });
 
   /* ---------- ceny: počítání od nuly ---------- */
   const prices = document.querySelectorAll('.price, .offer-price');
