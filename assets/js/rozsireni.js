@@ -309,7 +309,7 @@
         if (DEMO) await new Promise((r) => setTimeout(r, 600));
         else await subscribe(email.value.trim(), 'web');
         say(DEMO ? 'Ukázka: na tomhle náhledu se nic neodesílá. Na ostrém webu ti teď přijde e-mail s odkazem k potvrzení.'
-          : 'Skoro hotovo. Poslal jsem ti e-mail, odběr potvrď kliknutím na odkaz.', true);
+          : 'Skoro hotovo. Poslali jsme ti e-mail, odběr potvrď kliknutím na odkaz.', true);
         nlForm.reset();
       } catch (err) {
         say(err.message, false);
