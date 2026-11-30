@@ -376,3 +376,13 @@ address { font-style: normal; }
 .work-photo, .work-photo:first-child { grid-row: auto; aspect-ratio: 3 / 4; }
 .work-photo img, .work-photo:first-child img { object-position: center 30%; }
 @media (max-width: 759px) { .work-photo, .work-photo:first-child { flex: 0 0 78%; height: auto; } }
+
+/* Recenze: všechny karty stejně vysoké, dlouhý text končí „…“ (čtečky obrazovky čtou celý) */
+.reviews-grid { align-items: stretch; }
+.review { display: flex; flex-direction: column; }
+.review blockquote { margin-bottom: 0; }
+.review blockquote p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; min-height: calc(1.9em * 6); }
+.review figcaption { margin-top: auto; }
+.review blockquote + figcaption { margin-top: auto; }
+.review blockquote { flex: 1 0 auto; padding-bottom: 30px; }
+@media (max-width: 759px) { .review blockquote p { -webkit-line-clamp: 7; line-clamp: 7; min-height: calc(1.9em * 7); } }
