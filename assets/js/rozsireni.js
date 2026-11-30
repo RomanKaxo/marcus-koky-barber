@@ -133,12 +133,16 @@
     pick.addEventListener('click', (e) => {
       const b = e.target.closest('[data-holic]');
       if (b) { showForm(b.dataset.holic); dialog.querySelector('#bd-service').focus({ preventScroll: true }); return; }
-      if (e.target.closest('[data-elos]')) dialog.close();
+      if (e.target.closest('[data-elos], [data-system]')) dialog.close();
     });
     who.querySelector('button').addEventListener('click', showPick);
 
+    // položka s konkrétním holičem jde rovnou do jeho rezervačního systému (Marcus 30. 11.)
+    const SYSTEM = { Marcus: 'https://local.termino.eu/embed/marcus-koky-barber', Michal: 'https://local.termino.eu/embed/marcus-koky-barber', Elos: 'https://eloshair.reservio.com/services' };
     const open = (trigger, service) => {
       if (dialog.open) return;
+      const direct = SYSTEM[trigger?.dataset?.barber];
+      if (direct) { window.open(direct, '_blank', 'noopener'); return; }
       opener = trigger || null;
       renderDays(); renderTimes();
       const price = trigger?.dataset?.price;

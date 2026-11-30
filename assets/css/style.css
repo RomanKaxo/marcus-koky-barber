@@ -485,3 +485,4 @@ address { font-style: normal; }
 @media (max-width: 759px) { .price-tabs { display: grid; width: 100%; margin-bottom: 28px; } .price-tabs button { padding: 12px 14px; } .price-tabs button b { font-size: 17px; } .price-tabs button span { font-size: 10px; } }
 @media (max-width: 759px) { #cenik-junior > div:first-child { order: 0; } }
 #cenik-junior .price-group + .price-group { margin-top: 56px; }
+#holici .barber-plate .plate-img { object-position: center 18%; }
