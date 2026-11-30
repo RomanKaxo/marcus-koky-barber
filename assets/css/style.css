@@ -428,3 +428,12 @@ address { font-style: normal; }
 .nl-panel .nl-consent { margin-top: 14px; font-size: 13px; }
 @media (max-width: 1099px) { .map-row { grid-template-columns: 1fr; } .map-row .map-link { min-height: 0; height: clamp(340px, 50vw, 480px); } }
 @media (max-width: 759px) { .map-row .map-link { height: 360px; } }
+/* Mapa a panel jako jeden blok, bez mezery */
+.map-row { gap: 0; }
+.map-row .map-link { border-radius: 3px 0 0 3px; border-right: 0; }
+.map-row .nl-panel { border-radius: 0 3px 3px 0; border-top-width: 1px; border-left: 1px solid rgba(232,196,102,.35); }
+.map-row .nl-panel::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--gold); }
+@media (max-width: 1099px) {
+  .map-row .map-link { border-radius: 3px 3px 0 0; border-right: 1px solid var(--line); border-bottom: 0; }
+  .map-row .nl-panel { border-radius: 0 0 3px 3px; border-left: 1px solid var(--line); border-top: 1px solid rgba(232,196,102,.35); }
+}
