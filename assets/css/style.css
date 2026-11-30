@@ -437,3 +437,14 @@ address { font-style: normal; }
   .map-row .map-link { border-radius: 3px 3px 0 0; border-right: 1px solid var(--line); border-bottom: 0; }
   .map-row .nl-panel { border-radius: 0 0 3px 3px; border-left: 1px solid var(--line); border-top: 1px solid rgba(232,196,102,.35); }
 }
+.bk-prices { display: grid; grid-template-columns: 1fr 1fr; margin: 22px 0 24px; border-block: 1px solid var(--line); }
+.bk-prices div { padding: 16px 0; }
+.bk-prices div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.bk-prices dt { font-size: 13px; color: var(--muted); letter-spacing: .03em; }
+.bk-prices dd { margin: 4px 0 0; font-family: var(--display); font-size: 40px; font-weight: 600; line-height: 1; color: var(--yellow); }
+.bk-prices dd span { font-size: 18px; }
+.bk-go, .bk-call { justify-content: center; width: 100%; }
+.bk-call { margin-top: 10px; }
+/* Newsletter na konci stránky nad patičkou */
+.nl-band { padding-top: clamp(24px, 4vw, 56px); }
+.nl-band .nl-form .nl-consent { margin-top: 14px; }

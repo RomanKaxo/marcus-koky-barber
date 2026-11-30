@@ -294,7 +294,7 @@
     const msg = nlForm.querySelector('.nl-msg');
     const btn = nlForm.querySelector('.nl-submit');
     const email = nlForm.elements.email;
-    if (DEMO) { const demo = nlForm.closest('.nl-dialog, .nl-panel')?.querySelector('.nl-demo'); if (demo) demo.hidden = false; }
+    if (DEMO) { const demo = nlForm.closest('.nl-dialog, .nl-panel, .nl-band')?.querySelector('.nl-demo'); if (demo) demo.hidden = false; }
     const say = (text, ok) => { msg.textContent = text; msg.className = `nl-msg ${ok ? 'is-ok' : 'is-err'}`; };
     email.addEventListener('input', () => email.removeAttribute('aria-invalid'));
     nlForm.addEventListener('submit', async (e) => {
