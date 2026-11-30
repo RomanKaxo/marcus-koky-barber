@@ -463,3 +463,12 @@ address { font-style: normal; }
 @media (max-width: 759px) { .barber-badge { width: 66px; height: 66px; bottom: 80px; } .barber-badge b { font-size: 13px; } .barber-badge small { font-size: 7px; } .barber-badge__crown { width: 15px; height: 15px; margin-bottom: 2px; } }
 .barber:nth-child(even) .barber-badge { left: auto; right: var(--pad, 32px); }
 @media (max-width: 759px) { .barber-badge, .barber:nth-child(even) .barber-badge { left: auto; right: 14px; bottom: 16px; } }
+/* Odznak vlevo nahoře (Roman 30. 11.): písmeno se posune, aby ho odznak nepřekrýval */
+.barber-badge, .barber:nth-child(even) .barber-badge { top: 18px; left: 18px; right: auto; bottom: auto; width: 84px; height: 84px; }
+.barber:not(:nth-child(even)) .plate-initial { padding-left: calc(var(--pad) + 84px); }
+@media (max-width: 759px) {
+  .barber-badge, .barber:nth-child(even) .barber-badge { top: 10px; left: 10px; right: auto; bottom: auto; width: 62px; height: 62px; }
+  .barber .plate-initial, .barber:nth-child(even) .plate-initial { padding-left: calc(var(--pad) + 52px); }
+  .barber:nth-child(even) .plate-initial { padding-left: 0; }
+}
+@media (max-width: 759px) { #holici .barber:nth-child(even) .plate-quote { padding-top: 76px; } }
