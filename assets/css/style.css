@@ -387,3 +387,27 @@ address { font-style: normal; }
 .review blockquote + figcaption { margin-top: auto; }
 .review blockquote { flex: 1 0 auto; padding-bottom: 30px; }
 @media (max-width: 759px) { .review blockquote p { -webkit-line-clamp: 7; line-clamp: 7; min-height: calc(1.9em * 7); } }
+
+/* Mapa: vlastní černo-zlatá z OpenStreetMap (tools/mapa.py), špendlík s nůžkami, bez cizích služeb */
+.map { margin-top: clamp(48px, 6vw, 80px); }
+.map-link { position: relative; display: block; overflow: hidden; height: clamp(340px, 38vw, 520px); border: 1px solid var(--line); border-radius: 3px; background: #0b0b0a; color: inherit; text-decoration: none; }
+.map-img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 1.2s var(--ease); }
+.map-link:hover .map-img { transform: scale(1.03); }
+.map-pin { position: absolute; left: 50%; top: 50%; width: 52px; transform: translate(-50%, -100%); filter: drop-shadow(0 10px 18px rgba(0,0,0,.65)); }
+.map-pin svg { display: block; width: 100%; height: auto; }
+.map-pin__drop { fill: #e8c466; stroke: #0b0b0a; stroke-width: 2; }
+.map-pin__hole { fill: #0b0b0a; }
+.map-pin__scissors { stroke: #e8c466; }
+.map-pin::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 18px; height: 7px; margin-left: -9px; border-radius: 50%; background: rgba(232,196,102,.55); animation: map-pulse 2.4s ease-out infinite; }
+@keyframes map-pulse { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(4.2); opacity: 0; } }
+.map-label { position: absolute; left: calc(50% + 40px); top: calc(50% - 74px); display: grid; gap: 3px; padding: 12px 16px; background: rgba(11,11,10,.92); border: 1px solid rgba(232,196,102,.45); border-radius: 3px; white-space: nowrap; }
+.map-label b { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 600; color: var(--text); }
+.map-label span { font-size: 13px; letter-spacing: .04em; color: var(--muted); }
+.map-go { position: absolute; right: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; background: #FFD400; color: #0a0a0a; font-weight: 700; font-size: 14px; border-radius: 2px; }
+.map-go svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; }
+@media (max-width: 759px) {
+  .map-link { height: 360px; }
+  .map-label { left: 50%; top: calc(50% + 18px); transform: translateX(-50%); text-align: center; }
+  .map-go { left: 16px; right: 16px; bottom: 16px; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .map-pin::after { animation: none; } .map-link:hover .map-img { transform: none; } }
