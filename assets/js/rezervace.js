@@ -8,25 +8,28 @@
       ['first-cut', 'Klasický střih', 'služba od 12 let', 499],
       ['first-cut-beard', 'Klasický střih a úprava vousů HOT TOWEL', '', 799],
     ] },
-    { group: 'Střih', items: [
-      ['cut', 'Klasický střih', 'služba od 12 let', 640],
-      ['clipper', 'Střih strojkem', '', 540],
-      ['long', 'Střih dlouhých vlasů', '', 860],
-      ['kids', 'Dětský střih', 'fresh cut do školy', 390],
+    { group: 'THE CUT EXPERIENCE', items: [
+      ['cut', 'SIGNATURE CUT', 'klasický střih, od 12 let', 640],
+      ['clipper', 'CLIPPER EXPERIENCE', 'střih strojkem', 540],
+      ['long', 'LONG HAIR EXPERIENCE', 'střih dlouhých vlasů', 860],
     ] },
-    { group: 'Vousy a holení', items: [
-      ['beard-hot', 'Úprava vousů HOT TOWEL', '', 560],
-      ['beard-clipper', 'Úprava vousů strojkem', '', 430],
+    { group: 'THE BEARD EXPERIENCE', items: [
+      ['beard-clipper', 'BEARD MACHINE', 'úprava vousů strojkem', 430],
+      ['beard-hot', 'BEARD LUXURY', 'úprava vousů HOT TOWEL', 560],
+      ['dye', 'BEARD COLOR', 'barvení vousů', 220],
       ['shave', 'Holení celé tváře HOT TOWEL', '', 590],
-      ['dye', 'Barvení vousů', 'doplňková služba', 220],
     ] },
-    { group: 'Full-service', items: [
-      ['cut-beard-hot', 'Klasický střih a úprava vousů HOT TOWEL', '', 1120],
-      ['cut-beard-clipper', 'Klasický střih a úprava vousů strojkem', '', 1050],
-      ['clipper-beard-hot', 'Střih strojkem a úprava vousů HOT TOWEL', '', 1020],
-      ['clipper-beard-clipper', 'Střih strojkem a úprava vousů strojkem', '', 950],
+    { group: 'THE COMBO EXPERIENCE', items: [
+      ['cut-beard-hot', 'SIGNATURE EXPERIENCE', 'klasický střih + vousy HOT TOWEL', 1120],
+      ['clipper-beard-clipper', 'MACHINE EXPERIENCE', 'střih strojkem + vousy strojkem', 950],
+      ['clipper-beard-hot', 'MACHINE LUXURY EXPERIENCE', 'střih strojkem + vousy HOT TOWEL', 1020],
+      ['cut-beard-clipper', 'SIGNATURE MACHINE EXPERIENCE', 'klasický střih + vousy strojkem', 1050],
       ['cut-shave', 'Klasický střih a holení celé tváře', '', 1090],
       ['clipper-shave', 'Střih strojkem a holení celé tváře', '', 990],
+    ] },
+    { group: 'SPECIAL EXPERIENCE', items: [
+      ['kids', 'YOUNG KING', 'dětský střih', 390],
+      ['zone', 'BLCK KNGDM ZONE', 'prémiový relaxační zážitek', 1360],
     ] },
     { group: '14denní restart', note: 'návrat do 14 dnů', items: [
       ['restart-cut', 'Klasický střih', '', 499],

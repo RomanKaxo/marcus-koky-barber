@@ -12,13 +12,15 @@
   const NL_TOKEN = new URLSearchParams(location.search).get('nl') || '';
 
   /* ---------- rezervační okno ---------- */
+  // Názvy „experience“ podle Marcuse (2. 12.): [název, cena, popis]. Ceny musí sedět s ceníkem v index.html.
   const SERVICES = [
     { tab: 'První návštěva', items: [['Klasický střih', 499, 'první návštěva'], ['Střih + vousy HOT TOWEL', 799, 'první návštěva']] },
-    { tab: 'Střih', items: [['Klasický střih', 640, 'od 12 let'], ['Střih strojkem', 540], ['Střih dlouhých vlasů', 860], ['Dětský střih', 390]] },
-    { tab: 'Vousy', items: [['Úprava vousů HOT TOWEL', 560], ['Úprava vousů strojkem', 430], ['Holení celé tváře HOT TOWEL', 590], ['Barvení vousů', 220]] },
-    { tab: 'Kombinace', items: [['Klasický střih + vousy HOT TOWEL', 1120], ['Klasický střih + vousy strojkem', 1050], ['Střih strojkem + vousy HOT TOWEL', 1020], ['Střih strojkem + vousy strojkem', 950], ['Klasický střih + holení tváře', 1090], ['Střih strojkem + holení tváře', 990]] },
+    { tab: 'THE CUT EXPERIENCE', items: [['SIGNATURE CUT', 640, 'klasický střih, od 12 let'], ['CLIPPER EXPERIENCE', 540, 'střih strojkem'], ['LONG HAIR EXPERIENCE', 860, 'střih dlouhých vlasů']] },
+    { tab: 'THE BEARD EXPERIENCE', items: [['BEARD MACHINE', 430, 'úprava vousů strojkem'], ['BEARD LUXURY', 560, 'úprava vousů HOT TOWEL'], ['BEARD COLOR', 220, 'barvení vousů'], ['Holení celé tváře HOT TOWEL', 590]] },
+    { tab: 'THE COMBO EXPERIENCE', items: [['SIGNATURE EXPERIENCE', 1120, 'klasický střih + vousy HOT TOWEL'], ['MACHINE EXPERIENCE', 950, 'střih strojkem + vousy strojkem'], ['MACHINE LUXURY EXPERIENCE', 1020, 'střih strojkem + vousy HOT TOWEL'], ['SIGNATURE MACHINE EXPERIENCE', 1050, 'klasický střih + vousy strojkem'], ['Klasický střih + holení tváře', 1090], ['Střih strojkem + holení tváře', 990]] },
+    { tab: 'SPECIAL EXPERIENCE', items: [['YOUNG KING', 390, 'dětský střih'], ['BLCK KNGDM ZONE', 1360, 'prémiový relaxační zážitek']] },
     { tab: '14denní restart', items: [['Klasický střih', 499, 'návrat do 14 dnů'], ['Střih + vousy HOT TOWEL', 849, 'návrat do 14 dnů']] },
-    { tab: 'Junior ceník', items: [['Klasický střih', 520, 'Junior Barber'], ['Střih strojkem', 430, 'Junior Barber'], ['Úprava vousů HOT TOWEL', 420, 'Junior Barber'], ['Úprava vousů strojkem', 350, 'Junior Barber'], ['Klasický střih + vousy HOT TOWEL', 890, 'Junior Barber'], ['Klasický střih + vousy strojkem', 820, 'Junior Barber'], ['Střih strojkem + vousy HOT TOWEL', 800, 'Junior Barber'], ['Střih strojkem + vousy strojkem', 750, 'Junior Barber']] },
+    { tab: 'Junior ceník', items: [['SIGNATURE CUT', 520, 'klasický střih'], ['CLIPPER EXPERIENCE', 430, 'střih strojkem'], ['BEARD MACHINE', 350, 'úprava vousů strojkem'], ['BEARD LUXURY', 420, 'úprava vousů HOT TOWEL'], ['SIGNATURE EXPERIENCE', 890, 'klasický střih + vousy HOT TOWEL'], ['MACHINE EXPERIENCE', 750, 'střih strojkem + vousy strojkem'], ['MACHINE LUXURY EXPERIENCE', 800, 'střih strojkem + vousy HOT TOWEL'], ['SIGNATURE MACHINE EXPERIENCE', 820, 'klasický střih + vousy strojkem']] },
   ];
   // otevírací doba: Po 14–20, Út–Pá 9–20, víkend dle domluvy
   const OPEN = { 1: [14, 20], 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20] };
@@ -40,8 +42,10 @@
     // 1 — služby (jeden výběr se skupinami)
     const serviceSelect = dialog.querySelector('#bd-service');
     serviceSelect.insertAdjacentHTML('beforeend', SERVICES.map((g) => `<optgroup label="${esc(g.tab)}">${g.items.map(([name, price, sub]) => {
-      const value = `${['Střih', 'Vousy', 'Kombinace'].includes(g.tab) ? '' : g.tab + ': '}${name} · ${price} Kč`;
-      return `<option value="${esc(value)}" data-name="${esc(name)}" data-price="${price}">${esc(name)}${sub && g.tab === 'Střih' ? ` (${esc(sub)})` : ''} · ${price} Kč</option>`;
+      // popis u „experience“ názvů jde i do hodnoty, ať holič v rezervaci vidí, o jakou službu jde
+      const exp = g.tab.endsWith('EXPERIENCE') || g.tab === 'Junior ceník';
+      const value = `${g.tab.endsWith('EXPERIENCE') ? '' : g.tab + ': '}${name}${sub && exp ? ` (${sub})` : ''} · ${price} Kč`;
+      return `<option value="${esc(value)}" data-name="${esc(name)}" data-price="${price}">${esc(name)}${sub && exp ? ` – ${esc(sub)}` : ''} · ${price} Kč</option>`;
     }).join('')}</optgroup>`).join(''));
     let selected = null; // {value, name, price}
     const syncService = () => {

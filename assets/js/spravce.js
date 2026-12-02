@@ -9,15 +9,16 @@
   // Ceník z webu (stejný jako na rezervace.html).
   const PRICE_LIST = [
     { group: 'První návštěva', items: [['Klasický střih (první návštěva)', 499], ['Klasický střih a úprava vousů HOT TOWEL (první návštěva)', 799]] },
-    { group: 'Střih', items: [['Klasický střih', 640], ['Střih strojkem', 540], ['Střih dlouhých vlasů', 860], ['Dětský střih', 390]] },
-    { group: 'Vousy a holení', items: [['Úprava vousů HOT TOWEL', 560], ['Úprava vousů strojkem', 430], ['Holení celé tváře HOT TOWEL', 590], ['Barvení vousů', 220]] },
-    { group: 'Full-service', items: [['Klasický střih a úprava vousů HOT TOWEL', 1120], ['Klasický střih a úprava vousů strojkem', 1050],
-      ['Střih strojkem a úprava vousů HOT TOWEL', 1020], ['Střih strojkem a úprava vousů strojkem', 950],
+    { group: 'THE CUT EXPERIENCE', items: [['SIGNATURE CUT (klasický střih)', 640], ['CLIPPER EXPERIENCE (střih strojkem)', 540], ['LONG HAIR EXPERIENCE (střih dlouhých vlasů)', 860]] },
+    { group: 'THE BEARD EXPERIENCE', items: [['BEARD MACHINE (úprava vousů strojkem)', 430], ['BEARD LUXURY (úprava vousů HOT TOWEL)', 560], ['BEARD COLOR (barvení vousů)', 220], ['Holení celé tváře HOT TOWEL', 590]] },
+    { group: 'THE COMBO EXPERIENCE', items: [['SIGNATURE EXPERIENCE (klasický střih + vousy HOT TOWEL)', 1120], ['MACHINE EXPERIENCE (střih strojkem + vousy strojkem)', 950],
+      ['MACHINE LUXURY EXPERIENCE (střih strojkem + vousy HOT TOWEL)', 1020], ['SIGNATURE MACHINE EXPERIENCE (klasický střih + vousy strojkem)', 1050],
       ['Klasický střih a holení celé tváře', 1090], ['Střih strojkem a holení celé tváře', 990]] },
+    { group: 'SPECIAL EXPERIENCE', items: [['YOUNG KING (dětský střih)', 390], ['BLCK KNGDM ZONE (prémiový relaxační zážitek)', 1360]] },
     { group: '14denní restart', items: [['Klasický střih (14denní restart)', 499], ['Klasický střih a úprava vousů HOT TOWEL (14denní restart)', 849]] },
   ];
   const SERVICES = PRICE_LIST.flatMap((g) => g.items);
-  const DEMO_SERVICES = SERVICES.filter(([n]) => n !== 'Barvení vousů' && !n.includes('první návštěva')); // ukázkoví klienti chodí opakovaně
+  const DEMO_SERVICES = SERVICES.filter(([n]) => n !== 'BEARD COLOR (barvení vousů)' && n !== 'BLCK KNGDM ZONE (prémiový relaxační zážitek)' && !n.includes('první návštěva')); // ukázkoví klienti chodí opakovaně
   // Holiči: zatím zástupná jména. Každý bude mít vlastní kalendář; dnes je na webu jeden společný
   // (rezervace.html), takže volný čas = hodina, kdy nemá rezervaci nikdo.
   const BARBERS = [{ id: 'marcus', name: 'Marcus' }, { id: 'holic-2', name: 'Holič 2' }, { id: 'holic-3', name: 'Holič 3' }];
@@ -498,13 +499,13 @@
   const dlg = $('#rz-add'); const form = $('#rz-add-form');
   let addOpener = null;
   $('#rz-service').innerHTML = PRICE_LIST.map((g) => `<optgroup label="${esc(g.group)}">${g.items.map(([n, p]) => `<option value="${esc(n)}">${esc(n)} · ${kc(p)}</option>`).join('')}</optgroup>`).join('');
-  $('#rz-service').value = 'Klasický střih';
+  $('#rz-service').value = 'SIGNATURE CUT (klasický střih)';
   $('#rz-barber-select').innerHTML = BARBERS.map((b) => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
   function openAdd(hour, opener) {
     const d = HOURS[state.date.getDay()] && state.view === 'day' ? state.date : home;
     const hours = freeHours(d);
     form.reset();
-    $('#rz-service').value = 'Klasický střih';
+    $('#rz-service').value = 'SIGNATURE CUT (klasický střih)';
     form.querySelectorAll('.rz-err').forEach((x) => { x.hidden = true; });
     form.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
     form.dataset.date = iso(d);
