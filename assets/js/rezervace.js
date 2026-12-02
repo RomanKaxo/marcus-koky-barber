@@ -17,15 +17,12 @@
       ['beard-clipper', 'BEARD MACHINE', 'úprava vousů strojkem', 430],
       ['beard-hot', 'BEARD LUXURY', 'úprava vousů HOT TOWEL', 560],
       ['dye', 'BEARD COLOR', 'barvení vousů', 220],
-      ['shave', 'Holení celé tváře HOT TOWEL', '', 590],
     ] },
     { group: 'THE COMBO EXPERIENCE', items: [
       ['cut-beard-hot', 'SIGNATURE EXPERIENCE', 'klasický střih + vousy HOT TOWEL', 1120],
       ['clipper-beard-clipper', 'MACHINE EXPERIENCE', 'střih strojkem + vousy strojkem', 950],
       ['clipper-beard-hot', 'MACHINE LUXURY EXPERIENCE', 'střih strojkem + vousy HOT TOWEL', 1020],
       ['cut-beard-clipper', 'SIGNATURE MACHINE EXPERIENCE', 'klasický střih + vousy strojkem', 1050],
-      ['cut-shave', 'Klasický střih a holení celé tváře', '', 1090],
-      ['clipper-shave', 'Střih strojkem a holení celé tváře', '', 990],
     ] },
     { group: 'SPECIAL EXPERIENCE', items: [
       ['kids', 'YOUNG KING', 'dětský střih', 390],
