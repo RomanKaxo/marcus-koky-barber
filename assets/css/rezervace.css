@@ -153,3 +153,4 @@
 @media (prefers-reduced-motion: reduce) {
   .step { animation: none; }
 }
+@media (max-width: 759px) { .booking-page .booking-back { font-size: 0; gap: 0; border-bottom: 0; min-height: 44px; } .booking-page .header-inner { gap: 12px; } }

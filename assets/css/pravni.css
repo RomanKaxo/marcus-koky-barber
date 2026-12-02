@@ -145,3 +145,5 @@
   .site-footer { background: none; border-top: 1px solid #000; padding: 12pt 0 0; }
   .footer-bottom { color: #000; border: 0; padding: 0; }
 }
+.legal-binding { max-width: 70ch; margin-top: 22px; padding: 12px 16px; border-left: 2px solid var(--gold); background: rgba(232,196,102,.06); color: var(--text); font-size: 14px; }
+@media (max-width: 759px) { .legal-header nav { gap: 12px; } .legal-header .legal-back { font-size: 0; gap: 0; min-height: 44px; } }

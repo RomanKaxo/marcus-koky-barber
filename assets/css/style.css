@@ -486,3 +486,28 @@ address { font-style: normal; }
 @media (max-width: 759px) { #cenik-junior > div:first-child { order: 0; } }
 #cenik-junior .price-group + .price-group { margin-top: 56px; }
 #holici .barber-plate .plate-img { object-position: center 18%; }
+
+/* ---------- přepínač jazyka CZ / EN (vlajky jsou inline SVG) ---------- */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 2px; }
+.lang-switch a, .lang-quick { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 9px; border-radius: 1px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .12em; line-height: 1; transition: color .2s, background .2s; }
+.lang-switch a:hover, .lang-quick:hover { color: var(--gold); }
+.lang-switch a[aria-current] { color: var(--black); background: var(--gold); }
+.lang-switch a:not([aria-current]) .flag { opacity: .8; }
+.flag { width: 21px; height: 14px; stroke: none; border-radius: 1px; box-shadow: 0 0 0 1px rgba(244,239,230,.25); }
+.site-menu > .lang-switch a::after { content: none; }
+.lang-quick { display: none; border: 1px solid var(--line); }
+@media (max-width: 1099px) {
+  .lang-quick { display: inline-flex; margin-left: auto; margin-right: -12px; min-height: 44px; }
+  .site-menu .lang-switch { margin-top: 18px; }
+  .site-menu .lang-switch a { min-height: 44px; padding: 8px 14px; font-size: 14px; }
+  html:not(.js) .lang-quick { display: none; }
+}
+@media (max-width: 759px) {
+  .legal-header .header-inner, .booking-page .header-inner { gap: 12px; }
+  .legal-header .lang-switch, .booking-page .lang-switch { padding: 2px; }
+  .legal-header .lang-switch a, .booking-page .lang-switch a { min-height: 40px; padding: 5px 6px; gap: 5px; font-size: 11px; letter-spacing: .08em; }
+  .booking-page .brand-emblem { width: 30px; }
+  .booking-page .brand-wordmark { width: 128px; }
+}
+.header-inner > .lang-switch { margin-left: auto; }
+.reviews-translated { display: block; margin-bottom: 18px; color: var(--muted); font-size: 13px; }

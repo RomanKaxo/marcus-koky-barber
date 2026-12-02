@@ -2,35 +2,38 @@
 // Obsazenost termínů je smyšlená (deterministicky podle data), ceny jsou z ceníku na webu.
 (() => {
   'use strict';
+  // Anglická verze (/en/rezervace.html): texty podle <html lang>.
+  const EN = document.documentElement.lang === 'en';
+  const t = (cs, en) => (EN ? en : cs);
 
   const SERVICES = [
-    { group: 'První návštěva', note: 'jen poprvé', items: [
-      ['first-cut', 'Klasický střih', 'služba od 12 let', 499],
-      ['first-cut-beard', 'Klasický střih a úprava vousů HOT TOWEL', '', 799],
+    { group: t('První návštěva', 'FIRST VISIT'), note: t('jen poprvé', 'first time only'), items: [
+      ['first-cut', t('Klasický střih', 'Classic cut'), t('služba od 12 let', 'from 12 years'), 499],
+      ['first-cut-beard', t('Klasický střih a úprava vousů HOT TOWEL', 'Classic cut and HOT TOWEL beard trim'), '', 799],
     ] },
     { group: 'THE CUT EXPERIENCE', items: [
-      ['cut', 'SIGNATURE CUT', 'klasický střih, od 12 let', 640],
-      ['clipper', 'CLIPPER EXPERIENCE', 'střih strojkem', 540],
-      ['long', 'LONG HAIR EXPERIENCE', 'střih dlouhých vlasů', 860],
+      ['cut', 'SIGNATURE CUT', t('klasický střih, od 12 let', 'classic cut, from 12 years'), 640],
+      ['clipper', 'CLIPPER EXPERIENCE', t('střih strojkem', 'clipper cut'), 540],
+      ['long', 'LONG HAIR EXPERIENCE', t('střih dlouhých vlasů', 'long hair cut'), 860],
     ] },
     { group: 'THE BEARD EXPERIENCE', items: [
-      ['beard-clipper', 'BEARD MACHINE', 'úprava vousů strojkem', 430],
-      ['beard-hot', 'BEARD LUXURY', 'úprava vousů HOT TOWEL', 560],
-      ['dye', 'BEARD COLOR', 'barvení vousů', 220],
+      ['beard-clipper', 'BEARD MACHINE', t('úprava vousů strojkem', 'clipper beard trim'), 430],
+      ['beard-hot', 'BEARD LUXURY', t('úprava vousů HOT TOWEL', 'HOT TOWEL beard trim'), 560],
+      ['dye', 'BEARD COLOR', t('barvení vousů', 'beard colouring'), 220],
     ] },
     { group: 'THE COMBO EXPERIENCE', items: [
-      ['cut-beard-hot', 'SIGNATURE EXPERIENCE', 'klasický střih + vousy HOT TOWEL', 1120],
-      ['clipper-beard-clipper', 'MACHINE EXPERIENCE', 'střih strojkem + vousy strojkem', 950],
-      ['clipper-beard-hot', 'MACHINE LUXURY EXPERIENCE', 'střih strojkem + vousy HOT TOWEL', 1020],
-      ['cut-beard-clipper', 'SIGNATURE MACHINE EXPERIENCE', 'klasický střih + vousy strojkem', 1050],
+      ['cut-beard-hot', 'SIGNATURE EXPERIENCE', t('klasický střih + vousy HOT TOWEL', 'classic cut + HOT TOWEL beard'), 1120],
+      ['clipper-beard-clipper', 'MACHINE EXPERIENCE', t('střih strojkem + vousy strojkem', 'clipper cut + clipper beard trim'), 950],
+      ['clipper-beard-hot', 'MACHINE LUXURY EXPERIENCE', t('střih strojkem + vousy HOT TOWEL', 'clipper cut + HOT TOWEL beard'), 1020],
+      ['cut-beard-clipper', 'SIGNATURE MACHINE EXPERIENCE', t('klasický střih + vousy strojkem', 'classic cut + clipper beard trim'), 1050],
     ] },
     { group: 'SPECIAL EXPERIENCE', items: [
-      ['kids', 'YOUNG KING', 'dětský střih', 390],
-      ['zone', 'BLCK KNGDM ZONE', 'prémiový relaxační zážitek', 1360],
+      ['kids', 'YOUNG KING', t('dětský střih', "kids' cut"), 390],
+      ['zone', 'BLCK KNGDM ZONE', t('prémiový relaxační zážitek', 'premium relaxation experience'), 1360],
     ] },
-    { group: '14denní restart', note: 'návrat do 14 dnů', items: [
-      ['restart-cut', 'Klasický střih', '', 499],
-      ['restart-cut-beard', 'Klasický střih a úprava vousů HOT TOWEL', '', 849],
+    { group: t('14denní restart', '14-DAY RESTART'), note: t('návrat do 14 dnů', 'return within 14 days'), items: [
+      ['restart-cut', t('Klasický střih', 'Classic cut'), '', 499],
+      ['restart-cut-beard', t('Klasický střih a úprava vousů HOT TOWEL', 'Classic cut and HOT TOWEL beard trim'), '', 849],
     ] },
   ];
   // Otevírací doba z webu: Po 14–20, Út–Pá 9–20, víkend dle domluvy. Začátky po hodině.
@@ -40,10 +43,13 @@
   const $ = (s) => document.querySelector(s);
   const form = $('#booking-form');
   const state = { step: 1, service: null, date: null, hour: null, week: 0, voucher: '' };
-  const fmtDay = new Intl.DateTimeFormat('cs-CZ', { weekday: 'short' });
-  const fmtLong = new Intl.DateTimeFormat('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long' });
-  const fmtShort = new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'long' });
-  const price = (n) => `${n.toLocaleString('cs-CZ')} Kč`;
+  const LOCALE = t('cs-CZ', 'en-GB');
+  const CUR = t('Kč', 'CZK');
+  const fmtDay = new Intl.DateTimeFormat(LOCALE, { weekday: 'short' });
+  const fmtLong = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
+  const fmtShort = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long' });
+  const price = (n) => `${n.toLocaleString(LOCALE)} ${CUR}`;
+  const hourLabel = (h) => `${h}:00`;
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const allItems = SERVICES.flatMap((g) => g.items.map(([id, name, sub, p]) => ({ id, name, sub, price: p, group: g.group })));
 
@@ -57,7 +63,7 @@
           <label class="option">
             <input type="radio" name="service" value="${id}">
             <span class="option-name">${name}${sub ? `<small>${sub}</small>` : ''}</span>
-            <span class="option-price">${p}<small>Kč</small></span>
+            <span class="option-price">${p}<small>${CUR}</small></span>
           </label>`).join('')}
       </div>
     </fieldset>`).join('');
@@ -106,9 +112,9 @@
       const weekend = !slots;
       const sel = state.date && iso(state.date) === iso(d);
       days.push(`<button type="button" class="day" role="radio" aria-checked="${sel}" data-date="${iso(d)}" ${past ? 'disabled' : ''}
-        aria-label="${fmtLong.format(d)}${weekend ? ', dle domluvy' : `, volných termínů ${free}`}">
+        aria-label="${fmtLong.format(d)}${weekend ? t(', dle domluvy', ', by appointment') : t(`, volných termínů ${free}`, `, ${free} free slots`)}">
         <span>${fmtDay.format(d).replace('.', '')}</span><b>${d.getDate()}</b>
-        <small>${past ? '' : weekend ? 'dle domluvy' : free ? `${free} volných` : 'plno'}</small></button>`);
+        <small>${past ? '' : weekend ? t('dle domluvy', 'by appt.') : free ? t(`${free} volných`, `${free} free`) : t('plno', 'full')}</small></button>`);
     }
     $('#day-list').innerHTML = days.join('');
     renderSlots();
@@ -116,18 +122,20 @@
   function renderSlots() {
     const box = $('#slot-list');
     const title = $('#slots-title');
-    if (!state.date) { title.textContent = 'Vyber den.'; box.innerHTML = ''; return; }
+    if (!state.date) { title.textContent = t('Vyber den.', 'Choose a day.'); box.innerHTML = ''; return; }
     const slots = slotsFor(state.date);
-    title.textContent = `Volné časy · ${fmtLong.format(state.date)}`;
+    title.textContent = `${t('Volné časy', 'Free times')} · ${fmtLong.format(state.date)}`;
     if (!slots) {
-      box.innerHTML = '<p class="slots-empty">O víkendu stříhám dle domluvy. <a href="tel:+420732165547">Zavolej</a> nebo napiš na <a href="https://www.instagram.com/marcus_koky_barber/" target="_blank" rel="noopener">Instagram</a>.</p>';
+      box.innerHTML = t('<p class="slots-empty">O víkendu stříhám dle domluvy. <a href="tel:+420732165547">Zavolej</a> nebo napiš na <a href="https://www.instagram.com/marcus_koky_barber/" target="_blank" rel="noopener">Instagram</a>.</p>',
+        '<p class="slots-empty">At weekends I cut by appointment. <a href="tel:+420732165547">Call</a> or message me on <a href="https://www.instagram.com/marcus_koky_barber/" target="_blank" rel="noopener">Instagram</a>.</p>');
       return;
     }
     if (!slots.some((s) => s.free)) {
-      box.innerHTML = '<p class="slots-empty">Tenhle den je plno. Zkus jiný, nebo <a href="tel:+420732165547">zavolej</a>, jestli se něco neuvolnilo.</p>';
+      box.innerHTML = t('<p class="slots-empty">Tenhle den je plno. Zkus jiný, nebo <a href="tel:+420732165547">zavolej</a>, jestli se něco neuvolnilo.</p>',
+        '<p class="slots-empty">This day is fully booked. Try another one, or <a href="tel:+420732165547">call</a> to see if something has opened up.</p>');
       return;
     }
-    box.innerHTML = slots.map((s) => `<button type="button" class="slot" role="radio" aria-checked="${state.hour === s.h}" data-hour="${s.h}" ${s.free ? '' : 'disabled aria-label="' + s.h + ':00 obsazeno"'}>${s.h}:00</button>`).join('');
+    box.innerHTML = slots.map((s) => `<button type="button" class="slot" role="radio" aria-checked="${state.hour === s.h}" data-hour="${s.h}" ${s.free ? '' : 'disabled aria-label="' + hourLabel(s.h) + t(' obsazeno', ' taken') + '"'}>${hourLabel(s.h)}</button>`).join('');
   }
   function pickFirstFree() { // otevři rovnou nejbližší den s volným časem
     for (let i = 0; i < WEEKS_AHEAD * 7; i++) {
@@ -160,13 +168,13 @@
     const out = $('#voucher-status');
     if (code.length < 6) {
       out.className = 'voucher-status is-bad';
-      out.textContent = 'Kód je moc krátký. Opiš ho přesně z voucheru.';
+      out.textContent = t('Kód je moc krátký. Opiš ho přesně z voucheru.', 'The code is too short. Copy it exactly from the voucher.');
       state.voucher = ''; render(); return;
     }
     form.voucher.value = code;
     state.voucher = code;
     out.className = 'voucher-status is-ok';
-    out.textContent = 'Návrh: kód se tu neověřuje. V provozu ho systém zkontroluje u Slevomatu a uplatní až po potvrzení rezervace.';
+    out.textContent = t('Návrh: kód se tu neověřuje. V provozu ho systém zkontroluje u Slevomatu a uplatní až po potvrzení rezervace.', 'Preview: the code is not checked here. In live operation the system verifies it with Slevomat and applies it only after the booking is confirmed.');
     render();
   });
 
@@ -197,7 +205,7 @@
   form.addEventListener('input', () => validate(false));
 
   // navigace mezi kroky
-  const labels = { 1: 'Vybrat termín', 2: 'Pokračovat', 3: 'Potvrdit rezervaci' };
+  const labels = EN ? { 1: 'Choose a time', 2: 'Continue', 3: 'Confirm booking' } : { 1: 'Vybrat termín', 2: 'Pokračovat', 3: 'Potvrdit rezervaci' };
   function canNext() {
     if (state.step === 1) return !!state.service;
     if (state.step === 2) return state.hour !== null;
@@ -234,7 +242,7 @@
 
   function when() {
     if (state.hour === null) return null;
-    return `${fmtLong.format(state.date)}, ${state.hour}:00`;
+    return `${fmtLong.format(state.date)}, ${hourLabel(state.hour)}`;
   }
   function render() {
     const next = $('#next-btn');
@@ -246,10 +254,10 @@
     $('#sum-time').textContent = when() || '—';
     $('#sum-voucher-row').hidden = !state.voucher;
     $('#sum-voucher').textContent = state.voucher ? `Slevomat · ${state.voucher}` : '';
-    $('#sum-note').textContent = state.voucher ? 'Voucher předložíš v salonu, rozdíl případně doplatíš na místě.' : 'Platí se na místě v salonu.';
-    $('#sum-price-label').textContent = state.voucher ? 'Platíš' : 'Celkem';
+    $('#sum-note').textContent = state.voucher ? t('Voucher předložíš v salonu, rozdíl případně doplatíš na místě.', 'Show the voucher in the salon; any difference is paid on the spot.') : t('Platí se na místě v salonu.', 'Payment is made in the salon.');
+    $('#sum-price-label').textContent = state.voucher ? t('Platíš', 'You pay') : t('Celkem', 'Total');
     $('#sum-price').classList.toggle('is-text', !!state.voucher);
-    $('#sum-price').textContent = !state.service ? '—' : state.voucher ? 'voucherem' : price(state.service.price);
+    $('#sum-price').textContent = !state.service ? '—' : state.voucher ? t('voucherem', 'by voucher') : price(state.service.price);
   }
 
   function finish() {
@@ -261,8 +269,8 @@
       localStorage.setItem('mkb-rezervace', JSON.stringify(all));
     } catch { /* bez úložiště se ukázka jen neuloží */ }
     const first = form.name.value.trim().split(/\s+/)[0];
-    $('#done-name').textContent = first || 'králi';
-    $('#done-text').innerHTML = `<strong>${state.service.name}</strong> · ${when()}.<br>Potvrzení a připomínku den předem pošlu na <strong>${form.email.value.trim().replace(/[<>&"]/g, '')}</strong>.`;
+    $('#done-name').textContent = first || t('králi', 'king');
+    $('#done-text').innerHTML = `<strong>${state.service.name}</strong> · ${when()}.<br>${t('Potvrzení a připomínku den předem pošlu na', "I'll send a confirmation and a reminder the day before to")} <strong>${form.email.value.trim().replace(/[<>&"]/g, '')}</strong>.`;
     const start = new Date(state.date); start.setHours(state.hour);
     const end = new Date(start); end.setHours(start.getHours() + 1);
     const t = (d) => `${iso(d).replace(/-/g, '')}T${String(d.getHours()).padStart(2, '0')}0000`;

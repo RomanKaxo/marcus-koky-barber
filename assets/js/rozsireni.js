@@ -2,8 +2,12 @@
 (() => {
   'use strict';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const ENDPOINT = 'api/rezervace.php';
-  const NL_ENDPOINT = 'api/newsletter.php';
+  // Anglická verze (/en/): texty podle <html lang>, API leží o složku výš.
+  const EN = document.documentElement.lang === 'en';
+  const t = (cs, en) => (EN ? en : cs);
+  const CUR = t('Kč', 'CZK');
+  const ENDPOINT = `${EN ? '../' : ''}api/rezervace.php`;
+  const NL_ENDPOINT = `${EN ? '../' : ''}api/newsletter.php`;
   // Na náhledu (GitHub Pages, lokální soubor) není PHP: formulář jen předvede úspěch, nic neodešle.
   const DEMO = /github\.io$/.test(location.hostname) || location.protocol === 'file:';
   // Sleva z newsletteru: procento určuje server (config sleva_procent) při ověření odkazu.
@@ -22,6 +26,19 @@
     { tab: '14denní restart', items: [['Klasický střih', 499, 'návrat do 14 dnů'], ['Střih + vousy HOT TOWEL', 849, 'návrat do 14 dnů']] },
     { tab: 'Junior ceník', items: [['SIGNATURE CUT', 520, 'klasický střih'], ['CLIPPER EXPERIENCE', 430, 'střih strojkem'], ['BEARD MACHINE', 350, 'úprava vousů strojkem'], ['BEARD LUXURY', 420, 'úprava vousů HOT TOWEL'], ['SIGNATURE EXPERIENCE', 890, 'klasický střih + vousy HOT TOWEL'], ['MACHINE EXPERIENCE', 750, 'střih strojkem + vousy strojkem'], ['MACHINE LUXURY EXPERIENCE', 800, 'střih strojkem + vousy HOT TOWEL'], ['SIGNATURE MACHINE EXPERIENCE', 820, 'klasický střih + vousy strojkem']] },
   ];
+  // Anglické popisky pro okno na /en/. Hodnota odeslaná Marcusovi zůstává česky (value), anglicky je jen to, co klient vidí.
+  const EN_TEXT = {
+    'První návštěva': 'FIRST VISIT', '14denní restart': '14-DAY RESTART', 'Junior ceník': 'JUNIOR PRICE LIST',
+    'Klasický střih': 'Classic cut', 'Střih + vousy HOT TOWEL': 'Cut + HOT TOWEL beard',
+    'první návštěva': 'first visit', 'návrat do 14 dnů': 'return within 14 days',
+    'klasický střih, od 12 let': 'classic cut, from 12 years', 'klasický střih': 'classic cut', 'střih strojkem': 'clipper cut',
+    'střih dlouhých vlasů': 'long hair cut', 'úprava vousů strojkem': 'clipper beard trim', 'úprava vousů HOT TOWEL': 'HOT TOWEL beard trim',
+    'barvení vousů': 'beard colouring', 'klasický střih + vousy HOT TOWEL': 'classic cut + HOT TOWEL beard',
+    'střih strojkem + vousy strojkem': 'clipper cut + clipper beard trim', 'střih strojkem + vousy HOT TOWEL': 'clipper cut + HOT TOWEL beard',
+    'klasický střih + vousy strojkem': 'classic cut + clipper beard trim', 'dětský střih': "kids' cut",
+    'prémiový relaxační zážitek': 'premium relaxation experience',
+  };
+  const tr = (text) => (EN && EN_TEXT[text]) || text;
   // otevírací doba: Po 14–20, Út–Pá 9–20, víkend dle domluvy
   const OPEN = { 1: [14, 20], 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20] };
 
@@ -34,18 +51,19 @@
     const daysBox = dialog.querySelector('#bd-days');
     const pad = (n) => String(n).padStart(2, '0');
     const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-    const fmtWd = new Intl.DateTimeFormat('cs-CZ', { weekday: 'short' });
-    const fmtLong = new Intl.DateTimeFormat('cs-CZ', { weekday: 'long', day: 'numeric', month: 'numeric' });
+    const fmtWd = new Intl.DateTimeFormat(t('cs-CZ', 'en-GB'), { weekday: 'short' });
+    const fmtLong = new Intl.DateTimeFormat(t('cs-CZ', 'en-GB'), EN ? { weekday: 'long', day: 'numeric', month: 'long' } : { weekday: 'long', day: 'numeric', month: 'numeric' });
+    const fmtMon = new Intl.DateTimeFormat('en-GB', { month: 'short' });
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     let opener = null;
 
     // 1 — služby (jeden výběr se skupinami)
     const serviceSelect = dialog.querySelector('#bd-service');
-    serviceSelect.insertAdjacentHTML('beforeend', SERVICES.map((g) => `<optgroup label="${esc(g.tab)}">${g.items.map(([name, price, sub]) => {
+    serviceSelect.insertAdjacentHTML('beforeend', SERVICES.map((g) => `<optgroup label="${esc(tr(g.tab))}" data-tab="${esc(g.tab)}">${g.items.map(([name, price, sub]) => {
       // popis u „experience“ názvů jde i do hodnoty, ať holič v rezervaci vidí, o jakou službu jde
       const exp = g.tab.endsWith('EXPERIENCE') || g.tab === 'Junior ceník';
       const value = `${g.tab.endsWith('EXPERIENCE') ? '' : g.tab + ': '}${name}${sub && exp ? ` (${sub})` : ''} · ${price} Kč`;
-      return `<option value="${esc(value)}" data-name="${esc(name)}" data-price="${price}">${esc(name)}${sub && exp ? ` – ${esc(sub)}` : ''} · ${price} Kč</option>`;
+      return `<option value="${esc(value)}" data-name="${esc(tr(name))}" data-price="${price}">${esc(tr(name))}${sub && exp ? ` – ${esc(tr(sub))}` : ''} · ${price} ${CUR}</option>`;
     }).join('')}</optgroup>`).join(''));
     let selected = null; // {value, name, price}
     const syncService = () => {
@@ -63,9 +81,9 @@
         const r = OPEN[d.getDay()];
         const closedToday = i === 0 && (!r || now.getHours() >= r[1] - 1);
         const disabled = !r || closedToday;
-        const label = i === 0 ? 'Dnes' : i === 1 ? 'Zítra' : fmtWd.format(d).replace('.', '');
+        const label = i === 0 ? t('Dnes', 'Today') : i === 1 ? t('Zítra', 'Tomorrow') : fmtWd.format(d).replace('.', '');
         out.push(`<label class="bd-day${disabled ? ' is-off' : ''}"><input type="radio" name="den" value="${iso(d)}" ${disabled ? 'disabled' : ''}>
-          <span>${label}</span><b>${d.getDate()}.</b><small>${d.getMonth() + 1}.</small></label>`);
+          <span>${label}</span><b>${d.getDate()}${EN ? '' : '.'}</b><small>${EN ? fmtMon.format(d) : `${d.getMonth() + 1}.`}</small></label>`);
       }
       daysBox.innerHTML = out.join('');
     };
@@ -73,11 +91,11 @@
     const renderTimes = () => {
       const val = form.querySelector('input[name="den"]:checked')?.value;
       const prev = timeSelect.value;
-      if (!val) { timeSelect.innerHTML = '<option value="">Nejdřív vyber den</option>'; timeSelect.disabled = true; return; }
+      if (!val) { timeSelect.innerHTML = `<option value="">${t('Nejdřív vyber den', 'Choose a day first')}</option>`; timeSelect.disabled = true; return; }
       const [y, m, d] = val.split('-').map(Number);
       const r = OPEN[new Date(y, m - 1, d).getDay()];
       const now = new Date();
-      const opts = ['<option value="">Vyber čas…</option>'];
+      const opts = [`<option value="">${t('Vyber čas…', 'Choose a time…')}</option>`];
       for (let t = r[0] * 60; t < r[1] * 60; t += 30) {
         const label = `${Math.floor(t / 60)}:${pad(t % 60)}`;
         if (new Date(y, m - 1, d, Math.floor(t / 60), t % 60) - now < 60 * 60 * 1000) continue; // nejdřív za hodinu
@@ -94,14 +112,14 @@
     const summary = () => {
       const den = form.querySelector('input[name="den"]:checked')?.value;
       const cas = timeSelect.value;
-      sumService.textContent = selected ? selected.name : 'Vyber službu';
+      sumService.textContent = selected ? selected.name : t('Vyber službu', 'Choose a service');
       const disc = discount && selected && discountApplies(selected.value);
       sumPrice.innerHTML = !selected ? '' : disc
-        ? `<s>${esc(selected.price)} Kč</s> ${discountPrice(Number(selected.price))} Kč`
-        : `${esc(selected.price)} Kč`;
+        ? `<s>${esc(selected.price)} ${CUR}</s> ${discountPrice(Number(selected.price))} ${CUR}`
+        : `${esc(selected.price)} ${CUR}`;
       if (discountNote) discountNote.hidden = !(discount && selected && !disc);
-      if (den) { const [y, m, d] = den.split('-').map(Number); sumWhen.textContent = `${fmtLong.format(new Date(y, m - 1, d))}${cas ? ` v ${cas}` : ', vyber čas'}`; }
-      else sumWhen.textContent = 'a den';
+      if (den) { const [y, m, d] = den.split('-').map(Number); sumWhen.textContent = `${fmtLong.format(new Date(y, m - 1, d))}${cas ? ` ${t('v', 'at')} ${cas}` : t(', vyber čas', ', choose a time')}`; }
+      else sumWhen.textContent = t('a den', 'and a day');
     };
 
     // sleva z newsletteru (?nl=<podepsaný token kampaně>), ověřuje ji server
@@ -114,7 +132,7 @@
       discount = d;
       form.elements.nl.value = d ? d.token : '';
       badge.hidden = !d;
-      if (d) badge.querySelector('b').textContent = `Sleva ${d.pct} % z newsletteru`;
+      if (d) badge.querySelector('b').textContent = t(`Sleva ${d.pct} % z newsletteru`, `${d.pct}% newsletter discount`);
       dialog.classList.toggle('has-discount', !!d);
       summary();
     };
@@ -153,7 +171,7 @@
       if (price) {
         // položka z ceníku: vyber stejnou službu (podle ceny a skupiny) v rezervačním okně
         const tab = trigger.dataset.tab;
-        const group = (o) => o.parentElement?.label || '';
+        const group = (o) => o.parentElement?.dataset.tab || '';
         const opts = [...serviceSelect.options].filter((x) => x.dataset.price === price);
         const SPECIAL = ['První návštěva', '14denní restart', 'Junior ceník'];
         const special = SPECIAL.includes(tab);
@@ -260,6 +278,8 @@
       }
       const data = new FormData(form);
       data.set('sluzba', selected.value);
+      // Marcus má vědět, že klient přišel z anglické verze (odpovídat anglicky)
+      if (EN) data.set('poznamka', `[Klient z anglické verze webu] ${data.get('poznamka') || ''}`.trim());
       submit.disabled = true; submit.classList.add('is-loading');
       try {
         let json = null;
@@ -267,23 +287,23 @@
         else {
           const res = await fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
           json = await res.json().catch(() => ({}));
-          if (!res.ok || !json.ok) throw new Error(json.error || 'Odeslání se nepovedlo.');
+          if (!res.ok || !json.ok) throw new Error(EN ? 'Sending failed.' : json.error || 'Odeslání se nepovedlo.');
           if (data.get('novinky')) subscribe(data.get('email'), 'rezervace').catch(() => { /* rezervace je hlavní, odběr jen navíc */ });
         }
-        dialog.querySelector('.bd-done-name').textContent = form.elements.jmeno.value.trim().split(/\s+/)[0] || 'králi';
+        dialog.querySelector('.bd-done-name').textContent = form.elements.jmeno.value.trim().split(/\s+/)[0] || t('králi', 'king');
         dialog.querySelector(".bd-done-recap").textContent = `${data.get("holic") && data.get("holic") !== "Je mi to jedno" ? data.get("holic") + " · " : ""}${sumService.textContent} · ${sumWhen.textContent}`;
         const discLine = discount && selected && discountApplies(selected.value)
-          ? ` Sleva ${discount.pct} % z newsletteru: ${discountPrice(Number(selected.price))} Kč místo ${selected.price} Kč.` : '';
+          ? t(` Sleva ${discount.pct} % z newsletteru: ${discountPrice(Number(selected.price))} Kč místo ${selected.price} Kč.`, ` ${discount.pct}% newsletter discount: ${discountPrice(Number(selected.price))} CZK instead of ${selected.price} CZK.`) : '';
         dialog.querySelector('.bd-done-recap').textContent += discLine && (DEMO || json?.sleva) ? ` ·${discLine}` : '';
-        if (DEMO) dialog.querySelector('.bd-done-text').textContent = 'Ukázka: na tomhle náhledu se rezervace neodesílá. Na ostrém webu dorazí Marcusovi e-mailem a tobě potvrzení.';
-        else if (discount && json?.sleva === false && selected && discountApplies(selected.value)) dialog.querySelector('.bd-done-text').textContent = 'Rezervace dorazila, ale slevový odkaz už neplatí, takže sleva se neuplatní. Termín ti potvrdím telefonem nebo e-mailem.';
-        else if (data.get('novinky')) dialog.querySelector('.bd-done-text').textContent = 'Rezervace dorazila. Ozvu se a termín potvrdím. K novinkám se přihlásíš odkazem, který ti právě přišel e-mailem.';
+        if (DEMO) dialog.querySelector('.bd-done-text').textContent = t('Ukázka: na tomhle náhledu se rezervace neodesílá. Na ostrém webu dorazí Marcusovi e-mailem a tobě potvrzení.', 'Preview: on this demo the booking is not sent. On the live site Marcus receives it by e-mail and you get a confirmation.');
+        else if (discount && json?.sleva === false && selected && discountApplies(selected.value)) dialog.querySelector('.bd-done-text').textContent = t('Rezervace dorazila, ale slevový odkaz už neplatí, takže sleva se neuplatní. Termín ti potvrdím telefonem nebo e-mailem.', "Your booking has arrived, but the discount link is no longer valid, so the discount won't apply. I'll confirm your appointment by phone or e-mail.");
+        else if (data.get('novinky')) dialog.querySelector('.bd-done-text').textContent = t('Rezervace dorazila. Ozvu se a termín potvrdím. K novinkám se přihlásíš odkazem, který ti právě přišel e-mailem.', "Your booking has arrived. I'll get back to you and confirm the appointment. To join the news, use the link we've just sent you by e-mail.");
         form.hidden = true; done.hidden = false;
         form.reset(); selected = null; renderTimes();
         if (discount) form.elements.nl.value = discount.token;   // reset smaže skryté pole, sleva platí dál
         done.querySelector('button').focus();
       } catch (err) {
-        errorBox.textContent = `${err.message} Zavolej prosím na +420 732 165 547.`;
+        errorBox.textContent = `${err.message} ${t('Zavolej prosím na', 'Please call')} +420 732 165 547.`;
         errorBox.hidden = false;
       } finally {
         submit.disabled = false; submit.classList.remove('is-loading');
@@ -297,7 +317,7 @@
     body.set('a', 'prihlasit'); body.set('email', email); body.set('souhlas', '1'); body.set('zdroj', source);
     const res = await fetch(NL_ENDPOINT, { method: 'POST', body, headers: { Accept: 'application/json' } });
     const json = await res.json().catch(() => ({}));
-    if (!res.ok || !json.ok) throw new Error(json.error || 'Přihlášení se nepovedlo.');
+    if (!res.ok || !json.ok) throw new Error(EN ? 'Subscription failed. Please try again later.' : json.error || 'Přihlášení se nepovedlo.');
   }
   // stejné chování pro okno #novinky i panel vedle mapy v kontaktu
   document.querySelectorAll('.nl-form').forEach((nlForm) => {
@@ -310,16 +330,16 @@
     nlForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) {
-        email.setAttribute('aria-invalid', 'true'); email.focus(); say('Zadej platný e-mail.', false); return;
+        email.setAttribute('aria-invalid', 'true'); email.focus(); say(t('Zadej platný e-mail.', 'Enter a valid e-mail.'), false); return;
       }
-      if (!nlForm.elements.souhlas.checked) { nlForm.elements.souhlas.focus(); say('Zaškrtni prosím souhlas se zasíláním.', false); return; }
+      if (!nlForm.elements.souhlas.checked) { nlForm.elements.souhlas.focus(); say(t('Zaškrtni prosím souhlas se zasíláním.', 'Please tick the consent to receiving e-mails.'), false); return; }
       if (nlForm.elements.web.value) return;
       btn.disabled = true; btn.classList.add('is-loading'); msg.textContent = '';
       try {
         if (DEMO) await new Promise((r) => setTimeout(r, 600));
         else await subscribe(email.value.trim(), 'web');
-        say(DEMO ? 'Ukázka: na tomhle náhledu se nic neodesílá. Na ostrém webu ti teď přijde e-mail s odkazem k potvrzení.'
-          : 'Skoro hotovo. Poslali jsme ti e-mail, odběr potvrď kliknutím na odkaz.', true);
+        say(DEMO ? t('Ukázka: na tomhle náhledu se nic neodesílá. Na ostrém webu ti teď přijde e-mail s odkazem k potvrzení.', "Preview: nothing is sent from this demo. On the live site you'd now get an e-mail with a confirmation link.")
+          : t('Skoro hotovo. Poslali jsme ti e-mail, odběr potvrď kliknutím na odkaz.', "Almost done. We've sent you an e-mail – confirm your subscription by clicking the link."), true);
         nlForm.reset();
       } catch (err) {
         say(err.message, false);
@@ -375,7 +395,7 @@
     let wanted = !reduced.matches;
     const label = () => {
       toggle.classList.toggle('is-paused', !wanted);
-      toggle.setAttribute('aria-label', wanted ? 'Pozastavit video' : 'Přehrát video');
+      toggle.setAttribute('aria-label', wanted ? t('Pozastavit video', 'Pause video') : t('Přehrát video', 'Play video'));
     };
     const fail = () => { media.classList.remove('is-playing'); video.remove(); toggle.remove(); };
     const sync = () => {
@@ -426,7 +446,7 @@
   const btn = document.querySelector('.story-toggle');
   const box = document.getElementById('pribeh');
   if (!btn || !box) return;
-  const set = (open) => { box.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); btn.firstChild.textContent = open ? 'Skrýt příběh' : 'Celý příběh'; };
+  const set = (open) => { box.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); const en = document.documentElement.lang === 'en'; btn.firstChild.textContent = open ? (en ? 'Hide the story' : 'Skrýt příběh') : (en ? 'The full story' : 'Celý příběh'); };
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   const fromHash = () => { if (location.hash === '#pribeh') { set(true); btn.scrollIntoView({ block: 'center' }); } };
   window.addEventListener('hashchange', fromHash); fromHash();

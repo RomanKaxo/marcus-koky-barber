@@ -210,3 +210,13 @@ Podmínky rezervace a služeb (`podminky.html`):
 takže styly, obrázky a odkazy fungují i z hluboké chybějící adresy. Na vlastní doméně musí server vracet
 `404.html` z kořene webu (např. `ErrorDocument 404 /404.html` v `.htaccess`); pokud by web běžel v jiné podsložce,
 je potřeba upravit proměnnou `sub` ve skriptu. Obě právní stránky jsou v `sitemap.xml`.
+
+## Anglická verze (prosinec 2026)
+
+- `/en/` (`en/index.html`, `en/rezervace.html`, `en/gdpr.html`, `en/podminky.html`) jsou samostatné stránky s `lang="en"`,
+  hreflang a canonical. Id sekcí zůstávají stejná jako v české verzi, takže přepínač CZ / EN (vlajky, `assets/js/jazyk.js`)
+  vede na stejnou sekci druhé verze. Každou změnu textu nebo ceny v české stránce je potřeba promítnout i do `/en/`.
+- JS (`main.js`, `rozsireni.js`, `rezervace.js`) bere jazyk z `<html lang>`. V rezervačním okně je anglicky jen to, co vidí
+  klient; hodnota služby odeslaná Marcusovi zůstává česky a poznámka dostane štítek „[Klient z anglické verze webu]“.
+- E-maily z `api/*.php` (potvrzení rezervace, newsletter) jsou zatím jen česky. Anglické právní texty mají větu, že závazná je česká verze;
+  interní poznámky „Doplní / potvrdí provozovatel“ jsou jen v české verzi.
