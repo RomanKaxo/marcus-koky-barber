@@ -484,3 +484,19 @@ li.price-item[data-booking]:focus-visible { outline: 2px solid var(--yellow); ou
 .nl-dialog .nl-close { position: absolute; top: 14px; right: 14px; z-index: 3; }
 @media (max-width: 759px) { .nl-dialog .nl-box { padding-top: 64px; } }
 @media (prefers-reduced-motion: reduce) { .nl-dialog[open] { animation: none; } .team-dots span { transition: none; } }
+
+/* Marcus 2. 12. 2026: všechny rubriky ceníku svítí žlutě jako „14denní restart“ (přehlednější). */
+.price-section .price-group-title h3 { display: inline-block; color: var(--black); background: var(--yellow); padding: 5px 10px; margin-bottom: 4px; font-size: 13px; letter-spacing: .08em; }
+
+/* Marcus 2. 12. 2026: stav „dnes otevřeno do…“ výrazněji, aby nezanikal. */
+.hero .opening-status { gap: 11px; padding: 10px 16px; margin-top: 22px; border: 1px solid var(--yellow); border-radius: 4px; background: rgba(255,212,0,.1); color: var(--text); font-size: 15px; font-weight: 700; letter-spacing: .01em; }
+.hero .opening-status .status-dot { width: 9px; height: 9px; box-shadow: 0 0 0 4px rgba(255,212,0,.18); }
+.hero .opening-status[data-state='open'] { border-color: #a7ca91; background: rgba(167,202,145,.12); }
+.hero .opening-status[data-state='open'] .status-dot { box-shadow: 0 0 0 4px rgba(167,202,145,.22); animation: mk-pulse 2s ease-in-out infinite; }
+@keyframes mk-pulse { 50% { box-shadow: 0 0 0 7px rgba(167,202,145,.05); } }
+@media (prefers-reduced-motion: reduce) { .hero .opening-status[data-state='open'] .status-dot { animation: none; } }
+@media (max-width: 640px) { .hero .opening-status { display: flex; width: 100%; font-size: 14px; } }
+
+/* Marcus 2. 12. 2026: parkování přímo u holičství. */
+.contact-parking { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; font-size: 15px; color: var(--text); }
+.contact-parking b { display: inline-grid; place-items: center; width: 26px; height: 26px; flex-shrink: 0; border-radius: 4px; background: var(--yellow); color: var(--black); font-size: 15px; font-weight: 800; }
