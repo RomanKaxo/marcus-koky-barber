@@ -521,3 +521,7 @@ li.price-item[data-booking]:focus-visible { outline: 2px solid var(--yellow); ou
 .contact-layout .socials a:hover svg, .contact-layout .socials a:focus-visible svg { stroke: var(--black); }
 .contact-layout .socials a:hover small, .contact-layout .socials a:focus-visible small { color: var(--black); }
 @media (max-width: 640px) { .contact-layout .socials { grid-template-columns: 1fr; } }
+
+/* Marcus 2. 12. 2026: délka služby v ceníku */
+.price-time { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: var(--gold); }
+.price-time svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
