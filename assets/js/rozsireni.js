@@ -19,10 +19,10 @@
   // Názvy „experience“ podle Marcuse (2. 12.): [název, cena, popis]. Ceny musí sedět s ceníkem v index.html.
   const SERVICES = [
     { tab: 'První návštěva', items: [['Klasický střih', 499, 'první návštěva'], ['Střih + vousy HOT TOWEL', 799, 'první návštěva']] },
-    { tab: 'THE CUT EXPERIENCE', items: [['Klasický střih', 640, 'od 12 let'], ['Střih strojkem', 540, ''], ['Střih dlouhých vlasů', 860, '']] },
-    { tab: 'THE BEARD EXPERIENCE', items: [['Vousy strojkem', 430, ''], ['Vousy Hot Towel', 560, ''], ['Barvení vousů', 220, '']] },
-    { tab: 'THE COMBO EXPERIENCE', items: [['Klasický střih & Vousy Hot Towel', 1120, ''], ['Střih strojkem & Vousy strojkem', 950, ''], ['Střih strojkem & Vousy Hot Towel', 1020, ''], ['Klasický střih & Vousy strojkem', 1050, '']] },
-    { tab: 'SPECIAL EXPERIENCE', items: [['Dětský střih', 390, ''], ['BLCK KNGDM ZONE', 1360, 'prémiový relaxační zážitek']] },
+    { tab: 'THE CUT EXPERIENCE', items: [['Klasický střih', 640, 'od 12 let'], ['Střih strojkem', 490, ''], ['Střih dlouhých vlasů', 750, '']] },
+    { tab: 'THE BEARD EXPERIENCE', items: [['Vousy strojkem', 420, ''], ['Vousy Hot Towel', 560, ''], ['Barvení vousů', 220, '']] },
+    { tab: 'THE COMBO EXPERIENCE', items: [['Klasický střih & Vousy Hot Towel', 1120, ''], ['Střih strojkem & Vousy strojkem', 950, ''], ['Střih strojkem & Vousy Hot Towel', 1020, ''], ['Klasický střih & Vousy strojkem', 1020, '']] },
+    { tab: 'SPECIAL EXPERIENCE', items: [['Dětský střih', 390, ''], ['BLCK KNGDM ZONE', 1390, 'prémiový relaxační zážitek']] },
     { tab: '14denní restart', items: [['Klasický střih', 499, 'návrat do 14 dnů'], ['Střih + vousy HOT TOWEL', 849, 'návrat do 14 dnů']] },
     { tab: 'Junior ceník', items: [['Klasický střih', 520, ''], ['Střih strojkem', 430, ''], ['Vousy strojkem', 350, ''], ['Vousy Hot Towel', 420, ''], ['Klasický střih & Vousy Hot Towel', 890, ''], ['Střih strojkem & Vousy strojkem', 750, ''], ['Střih strojkem & Vousy Hot Towel', 800, ''], ['Klasický střih & Vousy strojkem', 820, '']] },
   ];

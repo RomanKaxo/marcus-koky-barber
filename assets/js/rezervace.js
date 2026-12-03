@@ -13,11 +13,11 @@
     ] },
     { group: 'THE CUT EXPERIENCE', items: [
       ['cut', 'SIGNATURE CUT', t('klasický střih, od 12 let', 'classic cut, from 12 years'), 640],
-      ['clipper', 'CLIPPER EXPERIENCE', t('střih strojkem', 'clipper cut'), 540],
-      ['long', 'LONG HAIR EXPERIENCE', t('střih dlouhých vlasů', 'long hair cut'), 860],
+      ['clipper', 'CLIPPER EXPERIENCE', t('střih strojkem', 'clipper cut'), 490],
+      ['long', 'LONG HAIR EXPERIENCE', t('střih dlouhých vlasů', 'long hair cut'), 750],
     ] },
     { group: 'THE BEARD EXPERIENCE', items: [
-      ['beard-clipper', 'BEARD MACHINE', t('úprava vousů strojkem', 'clipper beard trim'), 430],
+      ['beard-clipper', 'BEARD MACHINE', t('úprava vousů strojkem', 'clipper beard trim'), 420],
       ['beard-hot', 'BEARD LUXURY', t('úprava vousů HOT TOWEL', 'HOT TOWEL beard trim'), 560],
       ['dye', 'BEARD COLOR', t('barvení vousů', 'beard colouring'), 220],
     ] },
@@ -25,11 +25,11 @@
       ['cut-beard-hot', 'SIGNATURE EXPERIENCE', t('klasický střih + vousy HOT TOWEL', 'classic cut + HOT TOWEL beard'), 1120],
       ['clipper-beard-clipper', 'MACHINE EXPERIENCE', t('střih strojkem + vousy strojkem', 'clipper cut + clipper beard trim'), 950],
       ['clipper-beard-hot', 'MACHINE LUXURY EXPERIENCE', t('střih strojkem + vousy HOT TOWEL', 'clipper cut + HOT TOWEL beard'), 1020],
-      ['cut-beard-clipper', 'SIGNATURE MACHINE EXPERIENCE', t('klasický střih + vousy strojkem', 'classic cut + clipper beard trim'), 1050],
+      ['cut-beard-clipper', 'SIGNATURE MACHINE EXPERIENCE', t('klasický střih + vousy strojkem', 'classic cut + clipper beard trim'), 1020],
     ] },
     { group: 'SPECIAL EXPERIENCE', items: [
       ['kids', 'YOUNG KING', t('dětský střih', "kids' cut"), 390],
-      ['zone', 'BLCK KNGDM ZONE', t('prémiový relaxační zážitek', 'premium relaxation experience'), 1360],
+      ['zone', 'BLCK KNGDM ZONE', t('prémiový relaxační zážitek', 'premium relaxation experience'), 1390],
     ] },
     { group: t('14denní restart', '14-DAY RESTART'), note: t('návrat do 14 dnů', 'return within 14 days'), items: [
       ['restart-cut', t('Klasický střih', 'Classic cut'), '', 499],

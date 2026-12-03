@@ -9,11 +9,11 @@
   // Ceník z webu (stejný jako na rezervace.html).
   const PRICE_LIST = [
     { group: 'První návštěva', items: [['Klasický střih (první návštěva)', 499], ['Klasický střih a úprava vousů HOT TOWEL (první návštěva)', 799]] },
-    { group: 'THE CUT EXPERIENCE', items: [['SIGNATURE CUT (klasický střih)', 640], ['CLIPPER EXPERIENCE (střih strojkem)', 540], ['LONG HAIR EXPERIENCE (střih dlouhých vlasů)', 860]] },
-    { group: 'THE BEARD EXPERIENCE', items: [['BEARD MACHINE (úprava vousů strojkem)', 430], ['BEARD LUXURY (úprava vousů HOT TOWEL)', 560], ['BEARD COLOR (barvení vousů)', 220]] },
+    { group: 'THE CUT EXPERIENCE', items: [['SIGNATURE CUT (klasický střih)', 640], ['CLIPPER EXPERIENCE (střih strojkem)', 490], ['LONG HAIR EXPERIENCE (střih dlouhých vlasů)', 750]] },
+    { group: 'THE BEARD EXPERIENCE', items: [['BEARD MACHINE (úprava vousů strojkem)', 420], ['BEARD LUXURY (úprava vousů HOT TOWEL)', 560], ['BEARD COLOR (barvení vousů)', 220]] },
     { group: 'THE COMBO EXPERIENCE', items: [['SIGNATURE EXPERIENCE (klasický střih + vousy HOT TOWEL)', 1120], ['MACHINE EXPERIENCE (střih strojkem + vousy strojkem)', 950],
-      ['MACHINE LUXURY EXPERIENCE (střih strojkem + vousy HOT TOWEL)', 1020], ['SIGNATURE MACHINE EXPERIENCE (klasický střih + vousy strojkem)', 1050]] },
-    { group: 'SPECIAL EXPERIENCE', items: [['YOUNG KING (dětský střih)', 390], ['BLCK KNGDM ZONE (prémiový relaxační zážitek)', 1360]] },
+      ['MACHINE LUXURY EXPERIENCE (střih strojkem + vousy HOT TOWEL)', 1020], ['SIGNATURE MACHINE EXPERIENCE (klasický střih + vousy strojkem)', 1020]] },
+    { group: 'SPECIAL EXPERIENCE', items: [['YOUNG KING (dětský střih)', 390], ['BLCK KNGDM ZONE (prémiový relaxační zážitek)', 1390]] },
     { group: '14denní restart', items: [['Klasický střih (14denní restart)', 499], ['Klasický střih a úprava vousů HOT TOWEL (14denní restart)', 849]] },
   ];
   const SERVICES = PRICE_LIST.flatMap((g) => g.items);
