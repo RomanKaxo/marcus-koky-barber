@@ -19,17 +19,17 @@
   // Názvy „experience“ podle Marcuse (2. 12.): [název, cena, popis]. Ceny musí sedět s ceníkem v index.html.
   const SERVICES = [
     { tab: 'První návštěva', items: [['Klasický střih', 499, 'první návštěva'], ['Střih + vousy HOT TOWEL', 799, 'první návštěva']] },
-    { tab: 'THE CUT EXPERIENCE', items: [['SIGNATURE CUT', 640, 'klasický střih, od 12 let'], ['CLIPPER EXPERIENCE', 540, 'střih strojkem'], ['LONG HAIR EXPERIENCE', 860, 'střih dlouhých vlasů']] },
-    { tab: 'THE BEARD EXPERIENCE', items: [['BEARD MACHINE', 430, 'úprava vousů strojkem'], ['BEARD LUXURY', 560, 'úprava vousů HOT TOWEL'], ['BEARD COLOR', 220, 'barvení vousů']] },
-    { tab: 'THE COMBO EXPERIENCE', items: [['SIGNATURE EXPERIENCE', 1120, 'klasický střih + vousy HOT TOWEL'], ['MACHINE EXPERIENCE', 950, 'střih strojkem + vousy strojkem'], ['MACHINE LUXURY EXPERIENCE', 1020, 'střih strojkem + vousy HOT TOWEL'], ['SIGNATURE MACHINE EXPERIENCE', 1050, 'klasický střih + vousy strojkem']] },
-    { tab: 'SPECIAL EXPERIENCE', items: [['YOUNG KING', 390, 'dětský střih'], ['BLCK KNGDM ZONE', 1360, 'prémiový relaxační zážitek']] },
+    { tab: 'THE CUT EXPERIENCE', items: [['Klasický střih', 640, 'od 12 let'], ['Střih strojkem', 540, ''], ['Střih dlouhých vlasů', 860, '']] },
+    { tab: 'THE BEARD EXPERIENCE', items: [['Vousy strojkem', 430, ''], ['Vousy Hot Towel', 560, ''], ['Barvení vousů', 220, '']] },
+    { tab: 'THE COMBO EXPERIENCE', items: [['Klasický střih & Vousy Hot Towel', 1120, ''], ['Střih strojkem & Vousy strojkem', 950, ''], ['Střih strojkem & Vousy Hot Towel', 1020, ''], ['Klasický střih & Vousy strojkem', 1050, '']] },
+    { tab: 'SPECIAL EXPERIENCE', items: [['Dětský střih', 390, ''], ['BLCK KNGDM ZONE', 1360, 'prémiový relaxační zážitek']] },
     { tab: '14denní restart', items: [['Klasický střih', 499, 'návrat do 14 dnů'], ['Střih + vousy HOT TOWEL', 849, 'návrat do 14 dnů']] },
-    { tab: 'Junior ceník', items: [['SIGNATURE CUT', 520, 'klasický střih'], ['CLIPPER EXPERIENCE', 430, 'střih strojkem'], ['BEARD MACHINE', 350, 'úprava vousů strojkem'], ['BEARD LUXURY', 420, 'úprava vousů HOT TOWEL'], ['SIGNATURE EXPERIENCE', 890, 'klasický střih + vousy HOT TOWEL'], ['MACHINE EXPERIENCE', 750, 'střih strojkem + vousy strojkem'], ['MACHINE LUXURY EXPERIENCE', 800, 'střih strojkem + vousy HOT TOWEL'], ['SIGNATURE MACHINE EXPERIENCE', 820, 'klasický střih + vousy strojkem']] },
+    { tab: 'Junior ceník', items: [['Klasický střih', 520, ''], ['Střih strojkem', 430, ''], ['Vousy strojkem', 350, ''], ['Vousy Hot Towel', 420, ''], ['Klasický střih & Vousy Hot Towel', 890, ''], ['Střih strojkem & Vousy strojkem', 750, ''], ['Střih strojkem & Vousy Hot Towel', 800, ''], ['Klasický střih & Vousy strojkem', 820, '']] },
   ];
   // Anglické popisky pro okno na /en/. Hodnota odeslaná Marcusovi zůstává česky (value), anglicky je jen to, co klient vidí.
   const EN_TEXT = {
     'První návštěva': 'FIRST VISIT', '14denní restart': '14-DAY RESTART', 'Junior ceník': 'JUNIOR PRICE LIST',
-    'Klasický střih': 'Classic cut', 'Střih + vousy HOT TOWEL': 'Cut + HOT TOWEL beard',
+    'Klasický střih': 'Classic cut', 'od 12 let': 'from 12 years', 'Střih strojkem': 'Clipper cut', 'Střih dlouhých vlasů': 'Long hair cut', 'Vousy strojkem': 'Beard clipper trim', 'Vousy Hot Towel': 'Beard Hot Towel', 'Barvení vousů': 'Beard colour', 'Klasický střih & Vousy Hot Towel': 'Classic cut & Beard Hot Towel', 'Střih strojkem & Vousy strojkem': 'Clipper cut & Beard clipper trim', 'Střih strojkem & Vousy Hot Towel': 'Clipper cut & Beard Hot Towel', 'Klasický střih & Vousy strojkem': 'Classic cut & Beard clipper trim', 'Dětský střih': 'Kids cut', 'Střih + vousy HOT TOWEL': 'Cut + HOT TOWEL beard',
     'první návštěva': 'first visit', 'návrat do 14 dnů': 'return within 14 days',
     'klasický střih, od 12 let': 'classic cut, from 12 years', 'klasický střih': 'classic cut', 'střih strojkem': 'clipper cut',
     'střih dlouhých vlasů': 'long hair cut', 'úprava vousů strojkem': 'clipper beard trim', 'úprava vousů HOT TOWEL': 'HOT TOWEL beard trim',
