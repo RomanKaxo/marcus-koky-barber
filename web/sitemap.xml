@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.marcuskoky.cz/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.marcuskoky.cz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.marcuskoky.cz/en/"/>
+  </url>
+  <url>
+    <loc>https://www.marcuskoky.cz/en/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.marcuskoky.cz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.marcuskoky.cz/en/"/>
+  </url>
+  <url>
+    <loc>https://www.marcuskoky.cz/gdpr.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.marcuskoky.cz/gdpr.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.marcuskoky.cz/en/gdpr.html"/>
+  </url>
+  <url>
+    <loc>https://www.marcuskoky.cz/en/gdpr.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.marcuskoky.cz/gdpr.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.marcuskoky.cz/en/gdpr.html"/>
+  </url>
+  <url>
+    <loc>https://www.marcuskoky.cz/podminky.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.marcuskoky.cz/podminky.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.marcuskoky.cz/en/podminky.html"/>
+  </url>
+  <url>
+    <loc>https://www.marcuskoky.cz/en/podminky.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.marcuskoky.cz/podminky.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.marcuskoky.cz/en/podminky.html"/>
+  </url>
+</urlset>

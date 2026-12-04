@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.marcuskoky.cz/sitemap.xml
