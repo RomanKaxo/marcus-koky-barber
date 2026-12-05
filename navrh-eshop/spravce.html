@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Správa salonu · Marcus Koky Barber</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261203b">
+<link rel="stylesheet" href="assets/css/spravce.css">
+<script src="assets/js/spravce.js?v=20261203b" defer></script>
+<script src="assets/js/spravce-newsletter.js" defer></script>
+</head>
+<body class="admin-page">
+<header class="site-header is-scrolled">
+<div class="header-inner">
+<a class="brand" href="./" aria-label="Marcus Koky Barber – web">
+<img class="brand-emblem" src="assets/img/emblem-gold.png" width="331" height="362" alt="">
+<span class="admin-brand">Správa <em>salonu</em></span>
+</a>
+<a class="text-link admin-link" href="rezervace.html">Rezervace pro klienty<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</div>
+</header>
+
+<main class="admin container" id="obsah">
+<div class="admin-tabs" role="tablist" aria-label="Sekce správy">
+<button type="button" role="tab" id="t-rezervace" aria-controls="tab-rezervace" aria-selected="true">Rezervace</button>
+<button type="button" role="tab" id="t-newsletter" aria-controls="tab-newsletter" aria-selected="false" tabindex="-1">Newsletter</button>
+</div>
+
+<div id="tab-rezervace" role="tabpanel" aria-labelledby="t-rezervace">
+<p class="demo-note" role="note"><strong>Návrh</strong> Pohled majitele. Klienti v&nbsp;ukázce jsou smyšlení, změny se ukládají jen v&nbsp;tomto prohlížeči.</p>
+
+<div class="rz-head">
+<div class="rz-title">
+<p class="eyebrow" id="today-eyebrow">Dnes</p>
+<h1 id="day-title">Pondělí 16. listopadu</h1>
+</div>
+<div class="rz-search" role="search">
+<label class="sr-only" for="rz-q">Hledat klienta podle jména nebo telefonu</label>
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+<input id="rz-q" type="search" placeholder="Hledat klienta nebo telefon" autocomplete="off" spellcheck="false" aria-describedby="rz-q-hint" aria-controls="rz-results" aria-expanded="false">
+<p class="sr-only" id="rz-q-hint">Hledá v rezervacích na příštích 14 dní.</p>
+<div class="rz-results" id="rz-results" hidden></div>
+<p class="sr-only" id="rz-q-count" aria-live="polite"></p>
+</div>
+</div>
+
+<div class="rz-overview" id="rz-overview">
+<section class="rz-next" id="rz-next" aria-labelledby="rz-next-label"></section>
+<dl class="stats rz-stats" id="stats"></dl>
+</div>
+
+<div class="rz-controls">
+<div class="rz-controls-main">
+<div class="seg rz-seg" role="group" aria-label="Zobrazení" id="rz-view">
+<button type="button" aria-pressed="true" data-view="day">Den</button>
+<button type="button" aria-pressed="false" data-view="week">Týden</button>
+</div>
+<div class="date-nav">
+<button type="button" class="icon-button" id="prev" aria-label="Předchozí den"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" class="button button--outline today-btn" id="today">Dnes</button>
+<button type="button" class="icon-button" id="next" aria-label="Další den"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<button type="button" class="button button--yellow rz-add-btn" id="rz-add-open"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Přidat</button>
+</div>
+<div class="seg rz-seg rz-barbers" role="group" aria-label="Holič" id="rz-barber"></div>
+</div>
+
+<div class="admin-layout">
+<section class="schedule" id="schedule" aria-labelledby="day-title"></section>
+<div class="rz-backdrop" id="rz-backdrop" hidden></div>
+<aside class="detail is-empty" id="detail" aria-label="Detail rezervace">
+<button type="button" class="detail-close icon-button" id="detail-close" aria-label="Zavřít detail"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<div id="detail-body"></div>
+</aside>
+</div>
+
+<dialog class="rz-sheet" id="rz-add" aria-labelledby="rz-add-title">
+<form id="rz-add-form" novalidate>
+<div class="rz-sheet-head">
+<div>
+<p class="eyebrow">Telefon nebo walk-in</p>
+<h2 id="rz-add-title">Přidat rezervaci</h2>
+<p class="rz-sheet-date" id="rz-add-date"></p>
+</div>
+<button type="button" class="icon-button" id="rz-add-close" aria-label="Zavřít"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="rz-form-grid">
+<label class="rz-field rz-field--wide"><span>Jméno</span><input name="name" autocomplete="off" required minlength="3" aria-describedby="rz-err-name"><small class="rz-err" id="rz-err-name" hidden>Napiš jméno klienta (aspoň 3 znaky).</small></label>
+<label class="rz-field rz-field--wide"><span>Telefon</span><input name="phone" type="tel" inputmode="tel" autocomplete="off" required placeholder="+420 …" aria-describedby="rz-err-phone"><small class="rz-err" id="rz-err-phone" hidden>Telefon potřebuje aspoň 9 číslic.</small></label>
+<label class="rz-field rz-field--wide"><span>Služba</span><select name="service" id="rz-service"></select></label>
+<label class="rz-field"><span>Čas</span><select name="hour" id="rz-hour" aria-describedby="rz-err-hour"></select><small class="rz-err" id="rz-err-hour" hidden>Tenhle den už není volný čas.</small></label>
+<label class="rz-field"><span>Holič</span><select name="barber" id="rz-barber-select"></select></label>
+<label class="rz-field rz-field--wide"><span>Poznámka <small>nepovinné</small></span><textarea name="note" rows="2" maxlength="300" placeholder="Např. jako minule, přijde s&nbsp;bráchou"></textarea></label>
+</div>
+<div class="rz-sheet-actions">
+<button type="submit" class="button button--yellow">Uložit rezervaci</button>
+<button type="button" class="button button--outline" id="rz-add-cancel">Zpět</button>
+</div>
+</form>
+</dialog>
+
+<div class="rz-toast" id="rz-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<div id="tab-newsletter" role="tabpanel" aria-labelledby="t-newsletter" hidden>
+<p class="demo-note" role="note" id="nl-demo-note" hidden><strong>Návrh</strong> <span>Ukázkový režim: na tomhle náhledu neběží PHP, odběratelé jsou smyšlení a&nbsp;nic se neodesílá. Změny zůstávají jen v&nbsp;tomto prohlížeči.</span></p>
+
+<section class="nl-login" id="nl-login" aria-labelledby="nl-login-title" hidden>
+<p class="eyebrow">Newsletter</p>
+<h1 id="nl-login-title">Přihlášení <em>majitele</em></h1>
+<form id="nl-login-form" novalidate>
+<label class="nl-afield"><span>Heslo</span><input type="password" name="heslo" autocomplete="current-password" required></label>
+<button type="submit" class="button button--yellow">Přihlásit</button>
+<p class="nl-amsg" role="alert"></p>
+</form>
+</section>
+
+<div id="nl-app" hidden>
+<div class="admin-top">
+<div>
+<p class="eyebrow">Newsletter</p>
+<h1>Novinky pro <em>klienty</em></h1>
+</div>
+<button type="button" class="button button--outline" id="nl-logout" hidden>Odhlásit se</button>
+</div>
+
+<dl class="stats" id="nl-stats"></dl>
+
+<div class="nl-admin-grid">
+<section class="nl-panel" aria-labelledby="nl-ed-title">
+<h2 class="nl-h2" id="nl-ed-title">Nový e-mail</h2>
+<form id="nl-editor" novalidate>
+<label class="nl-afield"><span>Předmět</span><input name="predmet" maxlength="150" required placeholder="Např. Volné termíny tento týden"></label>
+<label class="nl-afield"><span>Text</span><textarea name="text" rows="11" maxlength="10000" required placeholder="Ahoj,&#10;&#10;ve čtvrtek se mi uvolnily dva termíny…&#10;&#10;Marcus"></textarea><small>Prázdný řádek = nový odstavec. Odkaz na odhlášení a&nbsp;patička se přidají samy.</small></label>
+<label class="nl-check"><input type="checkbox" name="tlacitko" value="1" checked><span>Přidat tlačítko „Rezervovat termín“</span></label>
+<div class="nl-actions">
+<button type="button" class="button button--outline" id="nl-test">Poslat test na můj e-mail</button>
+<button type="button" class="button button--yellow" id="nl-send">Odeslat všem</button>
+</div>
+<div class="nl-confirm" id="nl-confirm" hidden>
+<p></p>
+<div class="nl-actions">
+<button type="button" class="button button--yellow" id="nl-confirm-yes">Ano, odeslat</button>
+<button type="button" class="button button--outline" id="nl-confirm-no">Zpět</button>
+</div>
+</div>
+<div class="nl-progress" id="nl-progress" hidden><div class="nl-bar"><span></span></div><p></p></div>
+<p class="nl-amsg" id="nl-msg" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section class="nl-panel nl-preview" aria-labelledby="nl-pv-title">
+<div class="nl-panel-head">
+<h2 class="nl-h2" id="nl-pv-title">Náhled e-mailu</h2>
+<div class="seg" role="group" aria-label="Šířka náhledu">
+<button type="button" aria-pressed="true" data-w="600">Počítač</button>
+<button type="button" aria-pressed="false" data-w="375">Mobil</button>
+</div>
+</div>
+<div class="nl-frame-wrap"><iframe id="nl-frame" title="Náhled e-mailu" sandbox="allow-popups"></iframe></div>
+</section>
+</div>
+
+<section class="nl-panel nl-subs" aria-labelledby="nl-subs-title">
+<div class="nl-panel-head">
+<h2 class="nl-h2" id="nl-subs-title">Odběratelé</h2>
+<div class="seg" role="group" aria-label="Filtr odběratelů" id="nl-filter">
+<button type="button" aria-pressed="true" data-f="">Vše</button>
+<button type="button" aria-pressed="false" data-f="confirmed">Potvrzení</button>
+<button type="button" aria-pressed="false" data-f="pending">Čekají</button>
+<button type="button" aria-pressed="false" data-f="unsubscribed">Odhlášení</button>
+</div>
+</div>
+<div class="nl-table-wrap"><table class="nl-table">
+<thead><tr><th scope="col">E-mail</th><th scope="col">Stav</th><th scope="col">Přihlášen</th><th scope="col">Odkud</th><th scope="col"><span class="sr-only">Akce</span></th></tr></thead>
+<tbody id="nl-subs"></tbody>
+</table></div>
+</section>
+
+<section class="nl-panel" aria-labelledby="nl-hist-title">
+<h2 class="nl-h2" id="nl-hist-title">Historie odeslaných</h2>
+<ol class="nl-history" id="nl-history"></ol>
+</section>
+</div>
+</div>
+</main>
+</body>
+</html>
