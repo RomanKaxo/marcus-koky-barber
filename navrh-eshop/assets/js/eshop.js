@@ -83,7 +83,7 @@
   const VIEWS = {
     chyba: () => ({
       nadpis: 'E-shop se <em>nenačetl</em>.',
-      html: '<p class="es-note">Zkus to prosím za chvíli, nebo zavolej +420&nbsp;732&nbsp;165&nbsp;547.</p>'
+      html: '<p class="es-note">Zkus to prosím za chvíli.</p>'
     }),
     home: () => ({
       nadpis: 'Co si <em>odneseš</em>?',
@@ -91,8 +91,7 @@
           ${dlazdice('#eshop/vouchery', voucherImg('blck-kngdm-zone-folie'), 'es-pic es-pic--ticket', 'Vouchery', jmena('vouchery'), 'V salonu nebo e-mailem')}
           ${dlazdice('#eshop/produkty', `<img src="${IMG}eshop/trojice.webp" width="421" height="421" alt="">`, 'es-pic', 'Produkty', jmena('produkty'), 'Osobní odběr v salonu')}
           ${dlazdice('#eshop/parfemy', FLASKA, 'es-pic es-pic--parfem', 'Parfémy', jmena('parfemy'), 'Osobní odběr v salonu')}
-        </ul>
-        <a class="bd-any" href="tel:+420732165547">Máš dotaz? Zavolej +420&nbsp;732&nbsp;165&nbsp;547</a>`
+        </ul>`
     }),
     vouchery: () => ({
       nadpis: 'Vyber <em>voucher</em>.',
