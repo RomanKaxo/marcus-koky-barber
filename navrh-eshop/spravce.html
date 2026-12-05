@@ -9,9 +9,10 @@
 <link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css?v=20261203b">
-<link rel="stylesheet" href="assets/css/spravce.css">
+<link rel="stylesheet" href="assets/css/spravce.css?v=20261205e">
 <script src="assets/js/spravce.js?v=20261203b" defer></script>
-<script src="assets/js/spravce-newsletter.js" defer></script>
+<script src="assets/js/spravce-eshop.js?v=20261205e" defer></script>
+<script src="assets/js/spravce-newsletter.js?v=20261205e" defer></script>
 </head>
 <body class="admin-page">
 <header class="site-header is-scrolled">
@@ -27,7 +28,8 @@
 <main class="admin container" id="obsah">
 <div class="admin-tabs" role="tablist" aria-label="Sekce správy">
 <button type="button" role="tab" id="t-rezervace" aria-controls="tab-rezervace" aria-selected="true">Rezervace</button>
-<button type="button" role="tab" id="t-newsletter" aria-controls="tab-newsletter" aria-selected="false" tabindex="-1">Newsletter</button>
+<button type="button" role="tab" id="t-newsletter" aria-controls="tab-newsletter" aria-selected="false" tabindex="-1" data-hash="newsletter">Newsletter</button>
+<button type="button" role="tab" id="t-eshop" aria-controls="tab-eshop" aria-selected="false" tabindex="-1" data-hash="eshop">E-shop</button>
 </div>
 
 <div id="tab-rezervace" role="tabpanel" aria-labelledby="t-rezervace">
@@ -184,6 +186,53 @@
 <section class="nl-panel" aria-labelledby="nl-hist-title">
 <h2 class="nl-h2" id="nl-hist-title">Historie odeslaných</h2>
 <ol class="nl-history" id="nl-history"></ol>
+</section>
+</div>
+</div>
+
+<div id="tab-eshop" role="tabpanel" aria-labelledby="t-eshop" hidden>
+<p class="demo-note" role="note" id="ea-demo-note" hidden><strong>Náhled</strong> <span>Ukládání funguje až na hostingu. Tady vidíš výchozí katalog; změny zůstanou jen v&nbsp;tomhle okně a e-shop je neuvidí.</span></p>
+
+<section class="nl-login" id="ea-login" aria-labelledby="ea-login-title" hidden>
+<p class="eyebrow">E-shop</p>
+<h1 id="ea-login-title">Přihlášení <em>majitele</em></h1>
+<form id="ea-login-form" novalidate>
+<label class="nl-afield"><span>Heslo</span><input type="password" name="heslo" autocomplete="current-password" required></label>
+<button type="submit" class="button button--yellow">Přihlásit</button>
+<p class="nl-amsg" role="alert"></p>
+</form>
+</section>
+
+<div id="ea-app" hidden>
+<div class="admin-top">
+<div>
+<p class="eyebrow">E-shop</p>
+<h1>Co <em>prodáváš</em></h1>
+</div>
+<button type="button" class="button button--outline" id="ea-logout" hidden>Odhlásit se</button>
+</div>
+
+<dl class="stats" id="ea-stats"></dl>
+
+<section class="nl-panel" aria-labelledby="ea-title">
+<div class="nl-panel-head">
+<h2 class="nl-h2" id="ea-title">Položky</h2>
+<div class="seg" role="group" aria-label="Kategorie" id="ea-cats"></div>
+</div>
+<p class="ea-hint" id="ea-hint"></p>
+<div class="nl-actions"><button type="button" class="button button--yellow" id="ea-add-open"></button></div>
+<form class="ea-add" id="ea-add" hidden novalidate>
+<label class="nl-afield"><span>Název</span><input name="nazev" maxlength="80" required></label>
+<label class="nl-afield"><span>Cena v Kč</span><input name="cena" inputmode="numeric" autocomplete="off" placeholder="cena bude doplněna"></label>
+<label class="nl-afield ea-wide"><span>Popis</span><textarea name="popis" rows="3" maxlength="600"></textarea></label>
+<label class="nl-afield ea-wide"><span>Fotka</span><input type="file" name="foto" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG nebo WebP. Nejlíp vypadá fotka na výšku 4:5.</small></label>
+<div class="nl-actions">
+<button type="submit" class="button button--yellow">Přidat</button>
+<button type="button" class="button button--outline" id="ea-add-cancel">Zrušit</button>
+</div>
+<p class="nl-amsg" role="status" aria-live="polite"></p>
+</form>
+<div id="ea-lists"></div>
 </section>
 </div>
 </div>

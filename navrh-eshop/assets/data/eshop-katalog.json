@@ -1,0 +1,25 @@
+{
+  "polozky": [
+    {
+      "id": "klasicky-strih", "kategorie": "vouchery", "nazev": "Klasický střih", "cena": null, "skladem": true, "skryto": false, "foto": "",
+      "popis": "Voucher na klasický střih",
+      "sluzby": ["Konzultace", "Mytí vlasů", "Precizní střih podle přání", "Závěrečný styling"],
+      "meta": "60 min · služba od 12 let"
+    },
+    {
+      "id": "kompletka", "kategorie": "vouchery", "nazev": "Kompletka", "cena": null, "skladem": true, "skryto": false, "foto": "",
+      "popis": "Klasický střih a vousy Hot Towel",
+      "sluzby": ["Mytí vlasů", "Klasický střih", "Kompletní úprava vousů s horkým ručníkem"],
+      "meta": "75 min"
+    },
+    {
+      "id": "blck-kngdm-zone", "kategorie": "vouchery", "nazev": "BLCK KNGDM ZONE", "cena": null, "skladem": true, "skryto": false, "foto": "",
+      "popis": "Exkluzivní zážitek v našem království",
+      "sluzby": ["Kompletní péče o vlasy a vousy", "Mytí vlasů", "Pleťový peeling", "Vyživující maska", "Maximální relaxace"],
+      "meta": "Prémiový servis pro ty, kteří si chtějí dopřát víc než jen střih."
+    },
+    { "id": "matte-clay", "kategorie": "produkty", "nazev": "Matte clay", "cena": null, "skladem": true, "skryto": false, "foto": "clay.webp", "alt": "Matte clay: černá dóza se zlatou etiketou", "popis": "", "video": "" },
+    { "id": "beard-oil", "kategorie": "produkty", "nazev": "Beard oil", "cena": null, "skladem": true, "skryto": false, "foto": "oil.webp", "alt": "Beard oil: tmavá lahvička s kapátkem", "popis": "", "video": "" },
+    { "id": "bylinny-sampon-s-uhlim", "kategorie": "produkty", "nazev": "Bylinný šampon s uhlím", "cena": null, "skladem": true, "skryto": false, "foto": "sampon.webp", "alt": "Bylinný šampon s uhlím: černá lahev se zlatými linkami", "popis": "", "video": "" }
+  ]
+}

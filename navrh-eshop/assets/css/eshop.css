@@ -129,3 +129,20 @@
 .es-dialog .bd-done p { margin-inline: auto; }
 
 @media (prefers-reduced-motion: reduce) { .es-scratch canvas { transition: none; } }
+
+/* bez fotky: lahvička místo obrázku */
+.es-nofoto { display: grid; place-items: center; width: 100%; height: 100%; }
+.es-photo .es-nofoto { height: auto; aspect-ratio: 4 / 5; border: 1px solid var(--line); border-radius: 3px; background: var(--black); }
+.es-item .es-nofoto.es-item-product { flex-shrink: 0; width: 60px; height: auto; aspect-ratio: 4 / 5; border: 1px solid var(--line); border-radius: 2px; }
+.es-product--solo { grid-template-columns: minmax(0, 1fr); }
+.es-product--solo .es-photo { width: min(100%, 360px); margin-inline: auto; }
+.es-popis p + p { margin-top: 10px; }
+
+/* vyprodáno: položka zůstává vidět, jen ztlumená a bez objednání */
+.is-vyprodano .bd-barber-pic > *, .is-vyprodano > img { opacity: .45; filter: grayscale(.7); }
+.bd-barber.is-vyprodano .bd-barber-name .bd-barber-ig { color: var(--muted); }
+.es-dialog .bd-submit:disabled { opacity: .45; cursor: default; pointer-events: none; }
+
+/* dlouhé slovo z katalogu (název od majitele) nesmí roztáhnout okno */
+.es-dialog .bd-barbers > li { min-width: 0; }
+.es-dialog .bd-barber-name, .es-dialog .es-item strong, .es-dialog .bd-summary strong, .es-dialog #es-title, .es-dialog .es-sec p { overflow-wrap: anywhere; }

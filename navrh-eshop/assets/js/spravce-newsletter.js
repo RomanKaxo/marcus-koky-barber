@@ -26,8 +26,10 @@
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       if (on && focus) t.focus();
     });
-    if (id === 't-newsletter') { if (!started) { started = true; start(); } history.replaceState(null, '', '#newsletter'); }
-    else history.replaceState(null, '', location.pathname + location.search);
+    if (id === 't-newsletter' && !started) { started = true; start(); }
+    const hash = document.getElementById(id).dataset.hash;
+    history.replaceState(null, '', hash ? `#${hash}` : location.pathname + location.search);
+    document.dispatchEvent(new CustomEvent('spravce:tab', { detail: id }));   // záložka E-shop se podle ní spouští
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => showTab(t.id));
@@ -367,5 +369,6 @@
     }
   }
 
-  if (location.hash === '#newsletter') showTab('t-newsletter');
+  const odHash = tabs.find((t) => t.dataset.hash && `#${t.dataset.hash}` === location.hash);
+  if (odHash) showTab(odHash.id);
 })();
